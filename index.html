@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alcohols, Phenols & Ethers — Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/smiles-drawer@1.0.10/dist/smiles-drawer.min.js"></script>
+<style>
+:root{
+  --bg:#0d0f14;--surface:#161920;--card:#1e2230;--border:#2a2f42;
+  --accent:#5ee7b0;--accent2:#f7c948;--accent3:#e05c7b;--accent4:#7b9fff;
+  --text:#e8eaf2;--muted:#7a8099;--radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Lora',serif;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* HEADER */
+header{background:linear-gradient(135deg,#0d0f14 0%,#141828 60%,#0d1520 100%);
+  border-bottom:1px solid var(--border);padding:24px 40px 20px;
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(12px)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;
+  letter-spacing:-0.5px;color:var(--accent)}
+.logo span{color:var(--accent2)}
+.progress-bar-wrap{flex:1;max-width:320px;margin:0 32px}
+.progress-label{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);
+  margin-bottom:6px;letter-spacing:1px;text-transform:uppercase}
+.progress-track{background:var(--border);border-radius:99px;height:6px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,var(--accent),var(--accent2));
+  height:100%;border-radius:99px;transition:width 0.5s cubic-bezier(.4,0,.2,1);width:0%}
+.score-badge{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;
+  background:var(--card);border:1px solid var(--border);border-radius:99px;
+  padding:6px 16px;color:var(--accent2);white-space:nowrap}
+
+/* NAV */
+nav{display:flex;gap:6px;padding:14px 40px;overflow-x:auto;
+  border-bottom:1px solid var(--border);background:var(--surface);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.nav-btn{font-family:'Syne',sans-serif;font-size:0.78rem;font-weight:600;
+  letter-spacing:0.3px;background:transparent;border:1px solid var(--border);
+  border-radius:99px;padding:7px 18px;color:var(--muted);cursor:pointer;
+  white-space:nowrap;transition:all 0.2s}
+.nav-btn:hover{color:var(--text);border-color:var(--accent)}
+.nav-btn.active{background:var(--accent);border-color:var(--accent);color:#0d0f14}
+
+/* MAIN */
+main{max-width:1100px;margin:0 auto;padding:40px 24px 80px}
+.section{display:none;animation:fadeIn 0.35s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.section-hero{margin-bottom:36px}
+.section-title{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;color:var(--text);line-height:1.2}
+.section-title .tag{font-size:0.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);display:block;margin-bottom:8px;font-family:'DM Mono',monospace}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:20px}
+.card-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;
+  color:var(--accent2);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.card-title .icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;font-size:0.9rem;flex-shrink:0}
+
+/* TABLES */
+.styled-table{width:100%;border-collapse:collapse;font-size:0.88rem;margin-top:8px}
+.styled-table th{background:rgba(94,231,176,0.12);color:var(--accent);
+  font-family:'DM Mono',monospace;font-size:0.75rem;letter-spacing:0.5px;
+  padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);text-transform:uppercase}
+.styled-table td{padding:11px 14px;border-bottom:1px solid rgba(42,47,66,0.6);vertical-align:top;line-height:1.5}
+.styled-table tr:last-child td{border-bottom:none}
+.styled-table tr:hover td{background:rgba(255,255,255,0.02)}
+.styled-table td:first-child{font-family:'DM Mono',monospace;font-size:0.82rem;color:var(--accent4)}
+.styled-table td.center{text-align:center}
+.styled-table .yes{color:var(--accent);font-weight:700}
+.styled-table .no{color:var(--accent3);font-weight:700}
+.styled-table .partial{color:var(--accent2);font-weight:700}
+
+/* HIGHLIGHT BOXES */
+.highlight-box{border-radius:10px;padding:16px 20px;margin:14px 0;border-left:3px solid;
+  font-size:0.9rem;line-height:1.6;font-family:'Lora',serif}
+.highlight-box.green{background:rgba(94,231,176,0.06);border-color:var(--accent)}
+.highlight-box.yellow{background:rgba(247,201,72,0.06);border-color:var(--accent2)}
+.highlight-box.red{background:rgba(224,92,123,0.06);border-color:var(--accent3)}
+.highlight-box.blue{background:rgba(123,159,255,0.06);border-color:var(--accent4)}
+.highlight-box strong{font-family:'Syne',sans-serif;display:block;margin-bottom:4px;
+  font-size:0.8rem;letter-spacing:0.5px;text-transform:uppercase}
+
+/* STEPPER */
+.stepper{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:16px}
+.step-line{display:flex;flex-direction:column;align-items:center}
+.step-dot{width:32px;height:32px;border-radius:50%;background:var(--card);
+  border:2px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:0.8rem;color:var(--accent);flex-shrink:0;z-index:1}
+.step-connector{flex:1;width:2px;background:linear-gradient(to bottom,var(--accent),transparent);
+  min-height:24px;margin:4px 0}
+.step-body{flex:1;padding-bottom:24px}
+.step-body h4{font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;color:var(--text);margin-bottom:6px}
+.step-body p{font-size:0.87rem;line-height:1.6;color:var(--muted)}
+.step-body ul{font-size:0.87rem;line-height:1.6;color:var(--muted);padding-left:16px}
+.step-body li{margin-bottom:4px}
+
+/* MOLECULE DISPLAY */
+.mol-rxn{display:flex;align-items:center;gap:12px;padding:16px;
+  background:rgba(0,0,0,0.2);border-radius:10px;margin:12px 0;
+  flex-wrap:wrap;justify-content:center;border:1px solid var(--border)}
+.mol-box{text-align:center;display:flex;flex-direction:column;align-items:center}
+.mol-canvas{display:block;border-radius:6px}
+.mol-lbl{font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--muted);margin-top:5px;max-width:160px;line-height:1.3}
+.rxn-mid{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:80px}
+.rxn-cond{font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--accent2);text-align:center;max-width:110px;line-height:1.3}
+.rxn-arrow-sym{font-size:1.4rem;color:var(--accent3);font-family:'Syne',sans-serif;line-height:1}
+.rxn-plus{font-size:1.1rem;color:var(--muted);padding:0 4px;align-self:center;margin-top:20px}
+
+/* MOLECULE GRID */
+.mol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:14px 0}
+.mol-card{background:rgba(0,0,0,0.2);border:1px solid var(--border);border-radius:10px;
+  padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.mol-card-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;color:var(--text);margin-top:6px}
+.mol-card-sub{font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--muted);margin-top:2px}
+
+/* RXN CARDS */
+.rxn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.rxn-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:18px;cursor:pointer;transition:all 0.2s}
+.rxn-card:hover{border-color:var(--accent2);transform:translateY(-2px)}
+.rxn-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;color:var(--accent2);margin-bottom:6px}
+.rxn-eq{font-family:'DM Mono',monospace;font-size:0.76rem;color:var(--muted);margin-bottom:10px;line-height:1.5}
+.rxn-detail{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);
+  font-size:0.86rem;line-height:1.6;color:var(--text)}
+.rxn-detail.open{display:block}
+.rxn-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:0.66rem;
+  padding:2px 9px;border-radius:99px;margin-right:5px;margin-bottom:6px}
+.tag-markov{background:rgba(94,231,176,0.12);color:var(--accent)}
+.tag-anti{background:rgba(224,92,123,0.12);color:var(--accent3)}
+.tag-rearr{background:rgba(247,201,72,0.12);color:var(--accent2)}
+.tag-norearr{background:rgba(123,159,255,0.12);color:var(--accent4)}
+.tag-syn{background:rgba(94,231,176,0.12);color:var(--accent)}
+.tag-anti2{background:rgba(224,92,123,0.12);color:var(--accent3)}
+.tag-sn2{background:rgba(94,231,176,0.12);color:var(--accent)}
+
+/* COMPARE TOGGLE */
+.compare-toggle{display:flex;gap:0;background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:4px;margin-bottom:20px;width:fit-content}
+.cmp-btn{padding:9px 28px;border-radius:7px;border:none;background:transparent;
+  color:var(--muted);cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;
+  font-size:0.85rem;transition:all 0.2s}
+.cmp-btn.active{background:var(--card);color:var(--text)}
+
+/* TREND BARS */
+.trend-bar-wrap{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.trend-label{font-family:'DM Mono',monospace;font-size:0.8rem;color:var(--muted);min-width:120px}
+.trend-track{flex:1;background:var(--border);border-radius:6px;height:22px;overflow:hidden}
+.trend-bar{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:10px;
+  font-family:'DM Mono',monospace;font-size:0.72rem;color:#0d0f14;font-weight:600}
+
+/* ORDER DISPLAY */
+.order-display{display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  padding:14px;background:rgba(0,0,0,0.2);border-radius:10px;margin:12px 0;border:1px solid var(--border)}
+.order-item{padding:4px 12px;border-radius:20px;font-size:0.82rem;font-weight:600;
+  font-family:'DM Mono',monospace}
+.oi-g{background:rgba(94,231,176,0.12);color:var(--accent)}
+.oi-y{background:rgba(247,201,72,0.12);color:var(--accent2)}
+.oi-r{background:rgba(224,92,123,0.12);color:var(--accent3)}
+.oi-b{background:rgba(123,159,255,0.12);color:var(--accent4)}
+.order-gt{color:var(--accent3);font-size:1.1rem;font-weight:700}
+
+/* QUIZ */
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px;margin-bottom:24px;position:relative}
+.quiz-number{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.quiz-question{font-size:1.02rem;font-weight:600;color:var(--text);margin-bottom:20px;line-height:1.55}
+.quiz-options{display:grid;gap:10px}
+.quiz-option{background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:12px 18px;cursor:pointer;font-size:0.9rem;line-height:1.4;transition:all 0.18s;
+  text-align:left;color:var(--text);font-family:'Lora',serif}
+.quiz-option:hover:not(:disabled){border-color:var(--accent4);background:rgba(123,159,255,0.06)}
+.quiz-option.correct{border-color:var(--accent)!important;background:rgba(94,231,176,0.1)!important;color:var(--accent)}
+.quiz-option.wrong{border-color:var(--accent3)!important;background:rgba(224,92,123,0.1)!important;color:var(--accent3)}
+.quiz-option:disabled{cursor:default}
+.quiz-feedback{margin-top:14px;padding:12px 16px;border-radius:8px;font-size:0.88rem;line-height:1.55;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.correct-fb{background:rgba(94,231,176,0.08);color:var(--accent);border:1px solid rgba(94,231,176,0.2)}
+.quiz-feedback.wrong-fb{background:rgba(224,92,123,0.08);color:var(--accent3);border:1px solid rgba(224,92,123,0.2)}
+.quiz-reset-btn{background:transparent;border:1px solid var(--accent);color:var(--accent);
+  border-radius:99px;padding:10px 28px;cursor:pointer;font-family:'Syne',sans-serif;
+  font-weight:700;font-size:0.85rem;margin-top:24px;display:block;transition:all 0.18s}
+.quiz-reset-btn:hover{background:var(--accent);color:#0d0f14}
+
+/* FLASHCARDS */
+.flashcard-container{perspective:1000px;margin-bottom:24px}
+.flashcard{width:100%;min-height:220px;position:relative;transform-style:preserve-3d;
+  transition:transform 0.55s cubic-bezier(.4,0,.2,1);cursor:pointer;border-radius:var(--radius)}
+.flashcard.flipped{transform:rotateY(180deg)}
+.flashcard-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:32px;text-align:center;border:1px solid var(--border)}
+.flashcard-front{background:linear-gradient(135deg,var(--card),#1a1f30);border-color:var(--accent4)}
+.flashcard-back{background:linear-gradient(135deg,#151d14,#1a2420);border-color:var(--accent);transform:rotateY(180deg)}
+.flashcard-label{font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.flashcard-front .flashcard-label{color:var(--accent4)}
+.flashcard-back .flashcard-label{color:var(--accent)}
+.flashcard-content{font-size:1.02rem;line-height:1.65;color:var(--text);white-space:pre-line;font-family:'Lora',serif}
+.flashcard-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+.fc-btn{background:var(--card);border:1px solid var(--border);color:var(--text);
+  padding:10px 24px;border-radius:99px;cursor:pointer;font-family:'Syne',sans-serif;
+  font-weight:600;font-size:0.82rem;transition:all 0.18s}
+.fc-btn:hover{border-color:var(--accent4);color:var(--accent4)}
+.fc-counter{font-family:'DM Mono',monospace;font-size:0.8rem;color:var(--muted);min-width:70px;text-align:center}
+.fc-category{font-family:'DM Mono',monospace;font-size:0.66rem;color:var(--accent3);
+  text-transform:uppercase;letter-spacing:1px;margin-top:6px}
+
+/* INLINE CODE */
+code{font-family:'DM Mono',monospace;font-size:0.82em;color:var(--accent4);
+  background:rgba(123,159,255,0.08);padding:1px 6px;border-radius:4px}
+
+/* MECH LIST */
+.mech-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.mech-list li{display:flex;gap:10px;font-size:0.88rem;line-height:1.6;color:var(--muted)}
+.mech-list li::before{content:'▸';color:var(--accent);flex-shrink:0;margin-top:1px}
+
+/* TEST GRID */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.test-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px}
+.test-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;color:var(--accent2);margin-bottom:8px}
+.test-reagent{font-family:'DM Mono',monospace;font-size:0.74rem;color:var(--muted);margin-bottom:12px}
+.test-result{font-size:0.84rem;line-height:1.6}
+.res-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+
+@media(max-width:600px){
+  header{padding:14px 16px;flex-wrap:wrap;gap:8px}
+  nav{padding:10px 14px}
+  main{padding:20px 14px 60px}
+  .progress-bar-wrap{display:none}
+  .section-title{font-size:1.4rem}
+  .mol-rxn{flex-direction:column;gap:8px}
+  .rxn-arrow-sym{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">APE <span>→</span> Study</div>
+  <div class="progress-bar-wrap">
+    <div class="progress-label">Quiz Progress</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div class="score-badge" id="scoreBadge">Score: 0 / 0</div>
+</header>
+<nav>
+  <button class="nav-btn active" onclick="showSection('overview')">📋 Overview</button>
+  <button class="nav-btn" onclick="showSection('prep')">⚗️ Prep: Alcohols</button>
+  <button class="nav-btn" onclick="showSection('props')">📊 Properties & Tests</button>
+  <button class="nav-btn" onclick="showSection('phenols')">🌿 Phenols</button>
+  <button class="nav-btn" onclick="showSection('ethers')">🔗 Ethers</button>
+  <button class="nav-btn" onclick="showSection('epoxides')">💥 Epoxides</button>
+  <button class="nav-btn" onclick="showSection('flashcards')">🃏 Flashcards</button>
+  <button class="nav-btn" onclick="showSection('quiz')">🎯 Quiz</button>
+</nav>
+<main>
+
+<!-- ═══════════════ OVERVIEW ═══════════════ -->
+<div class="section active" id="section-overview">
+  <div class="section-hero">
+    <div class="section-title"><span class="tag">Chapter 01</span>Classification of Alcohols, Ethers & Phenols</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(94,231,176,0.12)">🧪</div>Alcohols — By Number of –OH Groups</div>
+    <div class="mol-grid" id="grid-oh-count"></div>
+    <table class="styled-table" style="margin-top:16px">
+      <thead><tr><th>Type</th><th>–OH Groups</th><th>Example</th><th>SMILES</th></tr></thead>
+      <tbody>
+        <tr><td>Monohydric</td><td>1</td><td>Ethanol</td><td><code>CCO</code></td></tr>
+        <tr><td>Dihydric</td><td>2</td><td>Ethylene glycol</td><td><code>OCCO</code></td></tr>
+        <tr><td>Trihydric</td><td>3</td><td>Glycerol</td><td><code>OCC(O)CO</code></td></tr>
+        <tr><td>Polyhydric</td><td>n</td><td>Sorbitol</td><td><code>OCC(O)C(O)C(O)C(O)CO</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(247,201,72,0.12)">⚛️</div>Alcohols — By Nature of Carbon</div>
+    <div class="mol-grid" id="grid-carbon-type"></div>
+    <div class="highlight-box yellow" style="margin-top:14px">
+      <strong>Special Alcohols</strong>
+      Vinyl alcohol (HC=CH–OH, SMILES: <code>OC=C</code>) and Allyl alcohol (H₂C=CH–CH₂OH, SMILES: <code>OCC=C</code>). Vinyl alcohol tautomerises to acetaldehyde.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(123,159,255,0.12)">🔗</div>Ethers — Classification & Structure</div>
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:14px">General formula: R–O–R. O has two lone pairs. C–O–C bond angle is slightly >109.5° due to steric repulsion between alkyl groups.</p>
+    <div class="mol-grid" id="grid-ethers"></div>
+    <table class="styled-table" style="margin-top:16px">
+      <thead><tr><th>IUPAC Name</th><th>Common Name</th><th>SMILES</th></tr></thead>
+      <tbody>
+        <tr><td>Methoxymethane</td><td>Dimethyl ether</td><td><code>COC</code></td></tr>
+        <tr><td>Methoxyethane</td><td>Methyl ethyl ether</td><td><code>CCOC</code></td></tr>
+        <tr><td>2-Methoxypropane</td><td>Methyl isopropyl ether</td><td><code>COC(C)C</code></td></tr>
+        <tr><td>2-Methoxy-2-methylpropane</td><td>MTBE</td><td><code>COC(C)(C)C</code></td></tr>
+        <tr><td>Oxirane</td><td>Ethylene oxide / Epoxide</td><td><code>C1CO1</code></td></tr>
+        <tr><td>Oxetane</td><td>Trimethylene oxide</td><td><code>C1CCO1</code></td></tr>
+        <tr><td>Furan</td><td>Furan (aromatic)</td><td><code>c1ccoc1</code></td></tr>
+        <tr><td>Oxolane</td><td>THF (saturated)</td><td><code>C1CCCO1</code></td></tr>
+        <tr><td>1,4-Dioxane</td><td>1,4-Dioxane</td><td><code>C1COCCO1</code></td></tr>
+      </tbody>
+    </table>
+    <div class="highlight-box blue" style="margin-top:12px">
+      <strong>Symmetrical vs Unsymmetrical</strong>
+      Symmetrical (simple): both R groups identical — e.g. Et₂O. Unsymmetrical (mixed): different R groups — e.g. MeOEt. Named as alkoxy + parent alkane in IUPAC.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(224,92,123,0.12)">🌿</div>Phenols — Classification</div>
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:14px">–OH directly bonded to sp² carbon of an aromatic (benzenoid) ring. Phenol melts at <strong style="color:var(--text)">43°C</strong>, boils at <strong style="color:var(--text)">182°C</strong>, and turns <strong style="color:var(--accent3)">pink</strong> on exposure to air (slow oxidation).</p>
+    <div class="mol-grid" id="grid-phenols"></div>
+    <table class="styled-table" style="margin-top:14px">
+      <thead><tr><th>Name</th><th>Type</th><th>Positions</th><th>SMILES</th></tr></thead>
+      <tbody>
+        <tr><td>Phenol</td><td>Monohydric</td><td>—</td><td><code>Oc1ccccc1</code></td></tr>
+        <tr><td>o-Cresol</td><td>Monohydric</td><td>1,2-Me</td><td><code>Cc1ccccc1O</code></td></tr>
+        <tr><td>m-Cresol</td><td>Monohydric</td><td>1,3-Me</td><td><code>Cc1cccc(O)c1</code></td></tr>
+        <tr><td>p-Cresol</td><td>Monohydric</td><td>1,4-Me</td><td><code>Cc1ccc(O)cc1</code></td></tr>
+        <tr><td>2-Naphthol</td><td>Monohydric</td><td>β-naphthalene</td><td><code>Oc1ccc2ccccc2c1</code></td></tr>
+        <tr><td>Catechol</td><td>Dihydric</td><td>1,2</td><td><code>Oc1ccccc1O</code></td></tr>
+        <tr><td>Resorcinol</td><td>Dihydric</td><td>1,3</td><td><code>Oc1cccc(O)c1</code></td></tr>
+        <tr><td>Hydroquinone / Quinol</td><td>Dihydric</td><td>1,4</td><td><code>Oc1ccc(O)cc1</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(94,231,176,0.12)">📐</div>Methanol Structure Data</div>
+    <table class="styled-table">
+      <thead><tr><th>Bond/Angle</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>C–H bond length</td><td>110 pm</td></tr>
+        <tr><td>O–H bond length</td><td>96 pm</td></tr>
+        <tr><td>C–O bond length</td><td>143 pm</td></tr>
+        <tr><td>Bond angle at O</td><td>108.5° (two lone pairs compress slightly from tetrahedral 109.5°)</td></tr>
+      </tbody>
+    </table>
+    <div class="mol-rxn" style="justify-content:flex-start;padding:12px">
+      <div class="mol-box"><canvas id="m-methanol" class="mol-canvas" width="160" height="120"></canvas><div class="mol-lbl">Methanol (CO)</div></div>
+      <div class="mol-box" style="margin-left:20px"><canvas id="m-ethanol-ov" class="mol-canvas" width="180" height="130"></canvas><div class="mol-lbl">Ethanol (CCO)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PREP ALCOHOLS ═══════════════ -->
+<div class="section" id="section-prep">
+  <div class="section-hero">
+    <div class="section-title"><span class="tag">Chapter 02</span>Preparation of Alcohols — 7 Methods</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(224,92,123,0.12)">1️⃣</div>Hydration of Alkenes (Acid-Catalysed)</div>
+    <div class="mol-rxn">
+      <div class="mol-box"><canvas id="m-propene" width="180" height="130" class="mol-canvas"></canvas><div class="mol-lbl">Propene (CC=C)</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">H₂SO₄ or H₃PO₄ / H₂O</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-propan2ol" width="180" height="130" class="mol-canvas"></canvas><div class="mol-lbl">Propan-2-ol (Markovnikov)</div></div>
+    </div>
+    <div class="highlight-box yellow">
+      <strong>Key Features</strong>
+      Electrophilic addition. Markovnikov's rule (OH to more substituted C). Carbocation intermediate → rearrangement CAN occur. Ease of hydration: CH₂=CH₂ &lt; CH₃CH=CH₂ &lt; (CH₃)₂C=CH₂.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(94,231,176,0.12)">2️⃣</div>Hydroboration–Oxidation</div>
+    <div class="mol-rxn">
+      <div class="mol-box"><canvas id="m-propene2" width="180" height="130" class="mol-canvas"></canvas><div class="mol-lbl">Propene (CC=C)</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">① BH₃/THF ② H₂O₂/NaOH</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-propan1ol" width="180" height="130" class="mol-canvas"></canvas><div class="mol-lbl">Propan-1-ol (anti-Markovnikov)</div></div>
+    </div>
+    <div class="stepper" style="margin-top:16px">
+      <div class="step">
+        <div class="step-line"><div class="step-dot">1</div><div class="step-connector"></div></div>
+        <div class="step-body">
+          <h4>Hydroboration — 4-membered cyclic TS</h4>
+          <p>BH₃ (from B₂H₆ ⇌ 2BH₃, dissolved in THF) adds across alkene via a concerted 4-membered cyclic transition state. <strong style="color:var(--accent)">Syn addition</strong> — B and H add to the same face. Boron goes to the <strong style="color:var(--accent3)">less substituted</strong> carbon (anti-Markovnikov). Each BH₃ can hydroborate 3 alkene molecules (mono → di → tri-alkylborane, 3 steps).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-line"><div class="step-dot">2</div><div class="step-connector"></div></div>
+        <div class="step-body">
+          <h4>Oxidation — Retention of Configuration</h4>
+          <p>H₂O₂/NaOH oxidises the trialkylborane. Alkyl group migrates from B to O <strong style="color:var(--accent)">with full retention of configuration</strong>. Overall: anti-Markovnikov alcohol with syn stereochemistry. No carbocation → <strong style="color:var(--accent3)">no rearrangement ever</strong>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-line"><div class="step-dot">★</div></div>
+        <div class="step-body">
+          <h4>With Alkynes</h4>
+          <p>Terminal alkyne + BH₃/THF → H₂O₂ → <strong style="color:var(--accent2)">Aldehyde</strong> (via vinyl borane tautomerism).<br>
+          Internal alkyne + R₂BH → H₂O₂ → <strong style="color:var(--accent2)">Ketone</strong>.<br>
+          Contrast: HgSO₄/H₂SO₄ + terminal alkyne → Ketone (Kucherov, Markovnikov).</p>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box green">
+      <strong>5 Key Features of Hydroboration Step</strong>
+      (1) 3 sub-steps (mono→di→tri-alkylborane) · (2) Electrophilic addition · (3) Single concerted step via 4-membered TS · (4) Anti-Markovnikov + syn addition · (5) Each BH₃ reacts with 3 alkene molecules
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(247,201,72,0.12)">3️⃣</div>Oxymercuration–Demercuration</div>
+    <div class="mol-rxn">
+      <div class="mol-box"><canvas id="m-propene3" width="180" height="130" class="mol-canvas"></canvas><div class="mol-lbl">Propene</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">① Hg(OAc)₂/H₂O ② NaBH₄/NaOH</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-propan2ol-b" width="180" height="130" class="mol-canvas"></canvas><div class="mol-lbl">Propan-2-ol (Markovnikov, no rearr.)</div></div>
+    </div>
+    <div class="stepper" style="margin-top:14px">
+      <div class="step">
+        <div class="step-line"><div class="step-dot">1</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>Cyclic Mercurinium Ion</h4>
+          <p>Hg(OAc)₂ attacks the alkene forming a 3-membered <strong style="color:var(--accent2)">cyclic mercurinium ion</strong> (δ⁺ on both carbons, bridged by Hg). Water attacks the <strong style="color:var(--accent3)">more substituted carbon from backside</strong> → anti addition → β-hydroxy organomercury compound.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-line"><div class="step-dot">2</div></div>
+        <div class="step-body"><h4>Free-Radical Demercuration</h4>
+          <p>NaBH₄/NaOH replaces Hg with H via free-radical mechanism. Overall result: <strong style="color:var(--accent)">Markovnikov</strong> product, <strong style="color:var(--accent)">no rearrangement</strong>, anti addition of OH and HgOAc. If ROH used instead of H₂O → <strong style="color:var(--accent2)">ether</strong> product.</p></div>
+      </div>
+    </div>
+    <table class="styled-table" style="margin-top:12px">
+      <thead><tr><th>Method</th><th>Regiochemistry</th><th>Rearrangement</th><th>Stereochemistry</th></tr></thead>
+      <tbody>
+        <tr><td>H⁺/H₂O</td><td>Markovnikov</td><td class="yes">Possible</td><td>Racemic</td></tr>
+        <tr><td>Hg(OAc)₂ → NaBH₄</td><td>Markovnikov</td><td class="no">None</td><td>Anti addition</td></tr>
+        <tr><td>BH₃/THF → H₂O₂</td><td>Anti-Markovnikov</td><td class="no">None</td><td>Syn addition</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(123,159,255,0.12)">4️⃣</div>Diazotization — Demjanov's Reaction</div>
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px">Converts aliphatic primary amines to alcohols via diazonium intermediate.</p>
+    <div class="highlight-box blue">
+      <strong>Mechanism Outline</strong>
+      R–NH₂ + HNO₂ (from NaNO₂/HCl) → [R–N≡N]⁺ → R⁺ + N₂ → ROH (+ alkene + RX as side products)<br><br>
+      • <strong>NO⁺</strong> is the electrophile attacking N of amine<br>
+      • Carbocation intermediate → rearrangement can occur<br>
+      • <strong>Alkyl diazonium</strong>: highly unstable, cannot isolate even at 0°C<br>
+      • <strong>Aryl diazonium</strong>: stable at 0–5°C (resonance stabilisation with ring)
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(224,92,123,0.12)">5️⃣</div>Substitution Reactions</div>
+    <table class="styled-table">
+      <thead><tr><th>Reactant</th><th>Reagent</th><th>Mechanism</th><th>Product</th></tr></thead>
+      <tbody>
+        <tr><td>1° RX</td><td>H₂O or aq. NaOH</td><td>SN2</td><td>1° ROH</td></tr>
+        <tr><td>2°, 3° RX</td><td>H₂O</td><td>SN1</td><td>2°, 3° ROH</td></tr>
+        <tr><td>RX (any)</td><td>Moist Ag₂O</td><td>SN1</td><td>ROH + AgX</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(94,231,176,0.12)">6️⃣</div>Reduction of Carbonyl Compounds</div>
+    <table class="styled-table">
+      <thead><tr><th>Functional Group</th><th>Product</th><th>LiAlH₄</th><th>NaBH₄</th><th>B₂H₆</th><th>H₂/Cat</th></tr></thead>
+      <tbody>
+        <tr><td>–CHO (Aldehyde)</td><td>1° ROH</td><td class="yes center">✓</td><td class="yes center">✓</td><td class="yes center">✓</td><td class="yes center">✓</td></tr>
+        <tr><td>&gt;C=O (Ketone)</td><td>2° ROH</td><td class="yes center">✓</td><td class="yes center">✓</td><td class="yes center">✓</td><td class="yes center">✓</td></tr>
+        <tr><td>–COOH</td><td>1° ROH</td><td class="yes center">✓</td><td class="no center">✗</td><td class="yes center">✓</td><td class="no center">✗</td></tr>
+        <tr><td>–COOR (Ester)</td><td>1° ROH</td><td class="yes center">✓</td><td class="no center">✗</td><td class="yes center">✓</td><td class="yes center">✓</td></tr>
+        <tr><td>–COCl (Acyl halide)</td><td>1° ROH</td><td class="yes center">✓</td><td class="yes center">✓</td><td class="no center">✗</td><td class="yes center">✓</td></tr>
+        <tr><td>Anhydride</td><td>1° ROH</td><td class="yes center">✓</td><td class="no center">✗</td><td class="yes center">✓</td><td class="yes center">✓</td></tr>
+        <tr><td>–NO₂ / –RX</td><td>—</td><td class="yes center">✓</td><td class="no center">✗</td><td class="no center">✗</td><td class="yes center">✓</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight-box red" style="margin-top:12px">
+      <strong>NaBH₄ Does NOT Reduce</strong>
+      COOH, lactones (cyclic esters), anhydrides. Much milder and more selective than LiAlH₄.
+    </div>
+    <div class="highlight-box green">
+      <strong>B₂H₆ (Borane) — Chemoselective</strong>
+      Selectively reduces COOH in presence of other groups. Does NOT reduce –COX, –NO₂, –RX.
+    </div>
+    <div class="highlight-box yellow">
+      <strong>Special LiAlH₄ Additions</strong>
+      Crotonaldehyde (CH₃CH=CHCHO) + LiAlH₄ → 1,2-addition → crotyl alcohol (C=C intact).<br>
+      Cinnamaldehyde (Ph–CH=CH–CHO) + LiAlH₄ → 1,4-addition → 3-phenylpropan-1-ol (C=C also reduced).
+    </div>
+    <div class="highlight-box blue">
+      <strong>MPV Reduction — Meerwein–Ponndorf–Verley</strong>
+      Ketone + isopropanol + Al(OiPr)₃ → secondary alcohol + acetone.<br>
+      Mechanism: 6-membered cyclic TS — transfer hydrogenation. Reverse = <strong>Oppenauer Oxidation</strong> [Al(OtBu)₃ + acetone → oxidises 1°/2° alcohol].
+    </div>
+    <div class="highlight-box blue">
+      <strong>Bouveault–Blanc Reduction (Na/C₂H₅OH)</strong>
+      Ester → 1° alcohol + ROH · Aldehyde → 1° alcohol · Ketone → 2° alcohol · Acid halide → 1° alcohol.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(247,201,72,0.12)">7️⃣</div>Grignard Reagent</div>
+    <div class="mol-rxn">
+      <div class="mol-box"><canvas id="m-grign-1" width="160" height="110" class="mol-canvas"></canvas><div class="mol-lbl">HCHO (formaldehyde)</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">RMgX, then H₃O⁺</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-grign-2" width="180" height="130" class="mol-canvas"></canvas><div class="mol-lbl">R–CH₂OH (1° alcohol)</div></div>
+    </div>
+    <table class="styled-table" style="margin-top:12px">
+      <thead><tr><th>Carbonyl Substrate</th><th>Product Type</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>HCHO (formaldehyde)</td><td><strong>1°</strong> alcohol</td><td>RMgX + HCHO → R–CH₂OH</td></tr>
+        <tr><td>R'CHO (aldehyde)</td><td><strong>2°</strong> alcohol</td><td>RMgX + R'CHO → R'CH(OH)R</td></tr>
+        <tr><td>R'COR'' (ketone)</td><td><strong>3°</strong> alcohol</td><td>RMgX + R'COR'' → R'C(R'')(OH)R</td></tr>
+        <tr><td>R'COCl (acyl halide) / ester</td><td><strong>3°</strong> alcohol (double addition)</td><td>Double addition — does not stop at ketone</td></tr>
+        <tr><td>Epoxide</td><td>Primary alcohol</td><td>SN2 at less hindered C; chain length += 2</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight-box red">
+      <strong>Critical Point</strong>
+      RMgX + acyl halide or ester → the ketone intermediate reacts again with a second equivalent of RMgX → tertiary alcohol. Reaction CANNOT stop at the ketone stage.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PROPERTIES & TESTS ═══════════════ -->
+<div class="section" id="section-props">
+  <div class="section-hero">
+    <div class="section-title"><span class="tag">Chapter 03</span>Physical Properties, Chemical Properties & Tests</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(94,231,176,0.12)">📊</div>Physical Properties of Alcohols</div>
+    <table class="styled-table">
+      <thead><tr><th>Property</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Physical state</td><td>C₁–C₁₁: colourless liquids; C₁₂+: waxy solids</td></tr>
+        <tr><td>Density</td><td>Less than water; increases with MW</td></tr>
+        <tr><td>Solubility</td><td>C₁–C₃ and tert-BuOH: fully miscible in water. Decreases with chain length.</td></tr>
+        <tr><td>BP trend (chain)</td><td>Increases with chain length (stronger London dispersion + H-bonding)</td></tr>
+        <tr><td>BP trend (OH count)</td><td>Diol &gt; Mono with same carbon count (more H-bonds)</td></tr>
+        <tr><td>BP trend (branching)</td><td>n-BuOH &gt; sec-BuOH &gt; tert-BuOH (branching reduces surface area)</td></tr>
+        <tr><td>vs. Ethers</td><td>Alcohol BP &gt; ether BP (alcohols donate H-bonds; ethers only accept)</td></tr>
+      </tbody>
+    </table>
+    <div id="bp-bars" style="margin-top:16px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(247,201,72,0.12)">🦨</div>Thiols vs Alcohols</div>
+    <table class="styled-table">
+      <thead><tr><th>Property</th><th>Thiol (–SH)</th><th>Alcohol (–OH)</th></tr></thead>
+      <tbody>
+        <tr><td>H-bonding</td><td>Much weaker (S is large, less electronegative)</td><td>Strong (O–H···O)</td></tr>
+        <tr><td>Boiling point</td><td class="no">Lower</td><td class="yes">Higher</td></tr>
+        <tr><td>Acidity</td><td class="yes">Much more acidic</td><td class="no">Less acidic</td></tr>
+        <tr><td>Water solubility</td><td class="no">Lower</td><td class="yes">Higher (C₁–C₃)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(224,92,123,0.12)">🔄</div>Pinacol–Pinacolone Rearrangement</div>
+    <div class="mol-rxn">
+      <div class="mol-box"><canvas id="m-pinacol" width="220" height="160" class="mol-canvas"></canvas><div class="mol-lbl">Pinacol<br>2,3-dimethyl-2,3-butanediol</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">H₂SO₄ / Δ</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-pinacolone" width="220" height="160" class="mol-canvas"></canvas><div class="mol-lbl">Pinacolone<br>3,3-dimethylbutan-2-one</div></div>
+    </div>
+    <p style="font-size:0.84rem;color:var(--muted);margin:8px 0 14px">Pinacolone: colourless liquid, peppermint/camphor odour.</p>
+    <div class="stepper">
+      <div class="step"><div class="step-line"><div class="step-dot">1</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>Protonation</h4><p>H⁺ protonates one –OH group.</p></div></div>
+      <div class="step"><div class="step-line"><div class="step-dot">2</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>Dehydration → Carbocation</h4><p>Loss of H₂O generates a 3° carbocation at that carbon.</p></div></div>
+      <div class="step"><div class="step-line"><div class="step-dot">3</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>1,2-Shift (Rearrangement)</h4><p>Methyl group migrates from adjacent quaternary C to the carbocation, generating an oxocarbenium ion.</p></div></div>
+      <div class="step"><div class="step-line"><div class="step-dot">4</div></div>
+        <div class="step-body"><h4>Deprotonation → Ketone</h4><p>Loss of H⁺ from –OH+ gives pinacolone.</p></div></div>
+    </div>
+    <div class="highlight-box yellow">
+      <strong>Migration Aptitude Order</strong>
+      <div class="order-display" style="margin-top:8px">
+        <span class="order-item oi-g">p-Anisyl</span><span class="order-gt">&gt;</span>
+        <span class="order-item oi-g">p-Tolyl</span><span class="order-gt">&gt;</span>
+        <span class="order-item oi-g">m-Tolyl</span><span class="order-gt">&gt;</span>
+        <span class="order-item oi-g">Phenyl</span><span class="order-gt">&gt;</span>
+        <span class="order-item oi-b">–CMe₃</span><span class="order-gt">&gt;</span>
+        <span class="order-item oi-b">–CH₂Me</span><span class="order-gt">&gt;</span>
+        <span class="order-item oi-b">–Me</span>
+      </div>
+      Aryl groups migrate more easily than alkyl. Electron-donating groups on aryl → higher migration aptitude.
+    </div>
+    <div class="highlight-box blue">
+      <strong>Semi-Pinacol Rearrangement</strong>
+      Same as pinacol but leaving group is NOT –OH₂⁺. Triggers: Ag⁺ (halide acceptor), SbCl₅ (Lewis acid), NaNO₂/HCl (converts –NH₂ → –N₂⁺).
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(94,231,176,0.12)">⚡</div>Oxidation of Alcohols</div>
+    <table class="styled-table">
+      <thead><tr><th>Alcohol</th><th>Mild Oxidant</th><th>Strong Oxidant</th></tr></thead>
+      <tbody>
+        <tr><td>Primary (1°)</td><td>Aldehyde (PCC, Collins')</td><td>Carboxylic acid (K₂Cr₂O₇/H⁺, KMnO₄/H⁺)</td></tr>
+        <tr><td>Secondary (2°)</td><td>Ketone</td><td>Ketone</td></tr>
+        <tr><td>Tertiary (3°)</td><td class="no">No reaction</td><td class="no">No reaction</td></tr>
+      </tbody>
+    </table>
+    <table class="styled-table" style="margin-top:12px">
+      <thead><tr><th>Oxidant</th><th>Selectivity</th></tr></thead>
+      <tbody>
+        <tr><td>PCC (Pyridinium chlorochromate)</td><td>1° → Aldehyde (stops; does NOT go to acid). 2° → Ketone. 3° → No rxn.</td></tr>
+        <tr><td>TsCl + DMSO + NaHCO₃</td><td>Same as PCC (Kornblum-type). 3° → No rxn.</td></tr>
+        <tr><td>MnO₂</td><td><strong>Only</strong> allylic/benzylic alcohols. No effect on 3° or isolated C=C.</td></tr>
+        <tr><td>Oppenauer [Al(OtBu)₃ + acetone]</td><td>Reverse MPV. Oxidises 1°/2° to aldehyde/ketone (transfer mechanism).</td></tr>
+        <tr><td>HIO₄ (Periodic acid)</td><td>Cleaves vicinal diols only: R–C(OH)–C(OH)–R' → R–CHO + R'CHO.</td></tr>
+        <tr><td>K₂Cr₂O₇ / H⁺ (Jones)</td><td>Strong: Cr⁶⁺ (orange) → Cr³⁺ (green). 1° → acid. 2° → ketone.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(247,201,72,0.12)">🔍</div>Tests for Alcohols</div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-name">Lucas Test</div>
+        <div class="test-reagent">Reagent: Conc. HCl + Anhydrous ZnCl₂</div>
+        <div class="test-result">
+          <div style="margin-bottom:6px"><span class="res-dot" style="background:#e05c7b"></span><strong style="color:var(--text)">3°</strong> — Immediate turbidity (SN1, stable carbocation)</div>
+          <div style="margin-bottom:6px"><span class="res-dot" style="background:#f7c948"></span><strong style="color:var(--text)">2°</strong> — Turbidity in 5–10 minutes</div>
+          <div><span class="res-dot" style="background:#7a8099"></span><strong style="color:var(--text)">1°</strong> — No turbidity at RT (only with heating, SN2)</div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-name">Dichromate Test</div>
+        <div class="test-reagent">Reagent: K₂Cr₂O₇ / H⁺ (orange, Cr⁶⁺)</div>
+        <div class="test-result">
+          <div style="margin-bottom:6px"><span class="res-dot" style="background:#5ee7b0"></span><strong style="color:var(--text)">1°</strong> — Green (Cr³⁺ formed; gives carboxylic acid)</div>
+          <div style="margin-bottom:6px"><span class="res-dot" style="background:#5ee7b0"></span><strong style="color:var(--text)">2°</strong> — Green (Cr³⁺ formed; gives ketone)</div>
+          <div><span class="res-dot" style="background:#f7c948"></span><strong style="color:var(--text)">3°</strong> — No colour change (stays orange)</div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-name">Victor–Meyer Test</div>
+        <div class="test-reagent">Steps: ROH → RI → R–NO₂ → nitroso compound → + NaOH → colour</div>
+        <div class="test-result">
+          <div style="margin-bottom:6px"><span class="res-dot" style="background:#e05c7b"></span><strong style="color:var(--text)">1°</strong> — <strong style="color:#e05c7b">Red</strong> (Nitrolic acid — soluble in NaOH)</div>
+          <div style="margin-bottom:6px"><span class="res-dot" style="background:#7b9fff"></span><strong style="color:var(--text)">2°</strong> — <strong style="color:#7b9fff">Blue</strong> (Pseudonitrol — insoluble in NaOH)</div>
+          <div><span class="res-dot" style="background:#7a8099"></span><strong style="color:var(--text)">3°</strong> — <strong style="color:var(--muted)">Colourless</strong> (no reaction with HNO₂)</div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-name">CAN Test</div>
+        <div class="test-reagent">Reagent: Ceric Ammonium Nitrate — (NH₄)₂[Ce(NO₃)₆]</div>
+        <div class="test-result">
+          <div><span class="res-dot" style="background:#c0392b"></span><strong style="color:var(--text)">Positive</strong> — <strong style="color:#e05c7b">Wine red precipitate</strong> indicates –OH group (both phenols and aliphatic alcohols).</div>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box yellow" style="margin-top:4px">
+      <strong>Victor–Meyer — Full Procedure</strong>
+      ① ROH + HI → RI &nbsp;②&nbsp; RI + AgNO₂ → R–NO₂ (silver nitrite replaces I) &nbsp;③&nbsp; R–NO₂ + HNO₂ → nitroso compound &nbsp;④&nbsp; + NaOH → coloured product.<br>
+      Primary (1°): –CH₂–NO₂ → –CH=N–OH (Nitrolic acid) → <strong>Red</strong>. Secondary (2°): –CH(NO₂)– + HNO₂ → N-nitroso (Pseudonitrol) → <strong>Blue</strong>. Tertiary (3°): no α-H for HNO₂ reaction → colourless.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(123,159,255,0.12)">⚖️</div>Acidity Orders</div>
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px">Overall acidity hierarchy:</p>
+    <div class="order-display">
+      <span class="order-item oi-r">RCOOH</span><span class="order-gt">&gt;</span>
+      <span class="order-item oi-y">H₂CO₃</span><span class="order-gt">&gt;</span>
+      <span class="order-item oi-g">PhOH</span><span class="order-gt">&gt;</span>
+      <span class="order-item oi-b">H₂O</span><span class="order-gt">&gt;</span>
+      <span class="order-item oi-b">ROH</span>
+    </div>
+    <p style="font-size:0.88rem;color:var(--muted);margin:10px 0 8px">Alcohol acidity (more alkyl groups = more electron donation = weaker acid):</p>
+    <div class="order-display">
+      <span class="order-item oi-g">CH₃OH</span><span class="order-gt">&gt;</span>
+      <span class="order-item oi-g">1° ROH</span><span class="order-gt">&gt;</span>
+      <span class="order-item oi-y">2° ROH</span><span class="order-gt">&gt;</span>
+      <span class="order-item oi-r">3° ROH</span>
+    </div>
+    <div class="highlight-box red">
+      <strong>Key Consequences</strong>
+      Phenol reacts with NaOH (more acidic than H₂O) but does NOT react with NaHCO₃ or Na₂CO₃ (less acidic than H₂CO₃). RO⁻ (alkoxide) is a stronger base than OH⁻.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PHENOLS ═══════════════ -->
+<div class="section" id="section-phenols">
+  <div class="section-hero">
+    <div class="section-title"><span class="tag">Chapter 04</span>Phenols — Preparation & Reactions</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(224,92,123,0.12)">⚗️</div>Preparation of Phenols</div>
+    <div class="rxn-grid" id="phenol-prep-grid"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(94,231,176,0.12)">💥</div>EAS: Nitration of Phenol</div>
+    <div class="mol-rxn">
+      <div class="mol-box"><canvas id="m-phenol-n" width="180" height="150" class="mol-canvas"></canvas><div class="mol-lbl">Phenol</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">dil. HNO₃</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-o-nitrophenol" width="190" height="150" class="mol-canvas"></canvas><div class="mol-lbl">o-Nitrophenol</div></div>
+      <div class="rxn-plus">+</div>
+      <div class="mol-box"><canvas id="m-p-nitrophenol" width="190" height="150" class="mol-canvas"></canvas><div class="mol-lbl">p-Nitrophenol</div></div>
+    </div>
+    <div class="mol-rxn" style="margin-top:10px">
+      <div class="mol-box"><canvas id="m-phenol-n2" width="180" height="150" class="mol-canvas"></canvas><div class="mol-lbl">Phenol</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">conc. HNO₃ + H₂SO₄</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-picric" width="210" height="165" class="mol-canvas"></canvas><div class="mol-lbl">Picric acid (2,4,6-Trinitrophenol)</div></div>
+    </div>
+    <div class="highlight-box green">
+      <strong>o vs p Nitrophenol Separation</strong>
+      o-Nitrophenol: <strong>intramolecular H-bond</strong> (OH···NO₂ within molecule) → less intermolecular association → more volatile → separated by <strong>steam distillation</strong>.<br>
+      p-Nitrophenol: <strong>intermolecular H-bond</strong> → less volatile → stays in residue.
+    </div>
+    <div class="highlight-box yellow">
+      <strong>Picric Acid Synthesis (Better Yield)</strong>
+      Phenol → H₂SO₄ → 2,4-disulphophenol → conc. HNO₃ → Picric acid. Sulphonation blocks o/p positions temporarily to prevent ring oxidation.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(247,201,72,0.12)">🧡</div>EAS: Halogenation of Phenol</div>
+    <div class="mol-rxn">
+      <div class="mol-box"><canvas id="m-phenol-br1" width="180" height="150" class="mol-canvas"></canvas><div class="mol-lbl">Phenol</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">Br₂/H₂O (0–5°C)</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-tribromophenol" width="210" height="165" class="mol-canvas"></canvas><div class="mol-lbl">2,4,6-Tribromophenol<br>(white ppt) + 3HBr</div></div>
+    </div>
+    <div class="highlight-box blue">
+      <strong>Solvent Effect</strong>
+      Br₂/<strong>H₂O</strong>: Phenol partially ionises → phenoxide formed → highly activated → tribromophenol (white precipitate, used as test).<br>
+      Br₂/<strong>CS₂ or CHCl₃</strong> (low polarity): mono-bromophenol (o + p mixture) — less activation.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(123,159,255,0.12)">🌡️</div>EAS: Sulphonation of Phenol</div>
+    <div class="highlight-box green">
+      <strong>Temperature-Controlled Regioselectivity</strong>
+      25°C → <strong>ortho</strong>-hydroxybenzene sulphonic acid (kinetic product; ortho has lower activation energy)<br>
+      100°C → <strong>para</strong>-hydroxybenzene sulphonic acid (thermodynamic product; para is more stable)
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(94,231,176,0.12)">🧪</div>Kolbe–Schmidt Reaction (Carboxylation)</div>
+    <div class="mol-rxn">
+      <div class="mol-box"><canvas id="m-phenol-k" width="180" height="150" class="mol-canvas"></canvas><div class="mol-lbl">Sodium phenoxide</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">CO₂, 125°C<br>NaOH → then H⁺</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-salicylic" width="200" height="155" class="mol-canvas"></canvas><div class="mol-lbl">Salicylic acid (Ortho major)</div></div>
+    </div>
+    <div class="highlight-box yellow">
+      <strong>NaOH vs KOH</strong>
+      NaOH → <strong>Ortho</strong> major (sodium salicylate; Na⁺ chelates between COO⁻ and OH)<br>
+      KOH → <strong>Para</strong> major (K⁺ is larger, steric repulsion pushes carboxylation to para)
+    </div>
+    <div class="mol-rxn" style="margin-top:10px">
+      <div class="mol-box"><canvas id="m-salicylic2" width="200" height="155" class="mol-canvas"></canvas><div class="mol-lbl">Salicylic acid</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">(CH₃CO)₂O / Pyridine</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-aspirin" width="220" height="165" class="mol-canvas"></canvas><div class="mol-lbl">Aspirin (2-Acetoxybenzoic acid)</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(224,92,123,0.12)">⚡</div>Miscellaneous Phenol Reactions</div>
+    <table class="styled-table">
+      <thead><tr><th>Reaction</th><th>Reagent/Conditions</th><th>Product</th></tr></thead>
+      <tbody>
+        <tr><td>Reduction</td><td>Zn dust, Δ</td><td>Benzene + ZnO</td></tr>
+        <tr><td>Amination</td><td>NH₃ / ZnCl₂, Δ, pressure</td><td>Aniline + H₂O</td></tr>
+        <tr><td>Reaction with Na</td><td>Na metal</td><td>Sodium phenoxide + H₂↑</td></tr>
+        <tr><td>Reaction with NaOH</td><td>NaOH (aq)</td><td>Sodium phenoxide + H₂O</td></tr>
+        <tr><td>With NaHCO₃/Na₂CO₃</td><td>NaHCO₃ or Na₂CO₃</td><td><strong style="color:var(--accent3)">No reaction</strong> (PhOH less acidic than H₂CO₃)</td></tr>
+        <tr><td>IPSO substitution</td><td>–COOH or –SO₃H + Br₂</td><td>–COOH or –SO₃H displaced by Br</td></tr>
+      </tbody>
+    </table>
+    <div class="mol-rxn" style="margin-top:14px">
+      <div class="mol-box"><canvas id="m-phenol-zn" width="180" height="150" class="mol-canvas"></canvas><div class="mol-lbl">Phenol</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">Zn dust, Δ</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-benzene-prod" width="170" height="140" class="mol-canvas"></canvas><div class="mol-lbl">Benzene + ZnO</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(94,231,176,0.12)">🔬</div>Reimer–Tiemann Reaction</div>
+    <div class="mol-rxn">
+      <div class="mol-box"><canvas id="m-phenol-rt" width="180" height="150" class="mol-canvas"></canvas><div class="mol-lbl">Phenol</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">CHCl₃ / NaOH, Δ<br>then H⁺</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-salicylaldehyde" width="200" height="155" class="mol-canvas"></canvas><div class="mol-lbl">o-Hydroxybenzaldehyde<br>(Salicylaldehyde, major)</div></div>
+    </div>
+    <div class="stepper" style="margin-top:14px">
+      <div class="step"><div class="step-line"><div class="step-dot">RDS</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>Dichlorocarbene Formation (Rate-Determining Step)</h4>
+          <p>CHCl₃ + NaOH → :CCl₂ (dichlorocarbene) + NaCl + H₂O. Dichlorocarbene is the electrophilic intermediate.</p></div></div>
+      <div class="step"><div class="step-line"><div class="step-dot">2</div></div>
+        <div class="step-body"><h4>Electrophilic Attack + Hydrolysis</h4>
+          <p>:CCl₂ attacks the ortho position of phenoxide ion → addition, then NaOH hydrolyses the –CCl₂ group → –CHO after acidification.</p></div></div>
+    </div>
+    <table class="styled-table" style="margin-top:10px">
+      <thead><tr><th>Reagent</th><th>Product</th><th>Position</th></tr></thead>
+      <tbody>
+        <tr><td>CHCl₃ / NaOH</td><td>o-Hydroxybenzaldehyde (salicylaldehyde)</td><td>NaOH → Ortho major; KOH → Para major</td></tr>
+        <tr><td>CCl₄ / NaOH</td><td>o-Hydroxybenzoic acid (salicylic acid)</td><td>Same NaOH/KOH rule</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight-box red">
+      <strong>Abnormal Reimer–Tiemann</strong>
+      On 5-membered heterocycles the reaction is "abnormal":<br>
+      Furan + CHCl₃/NaOH → Furfural (2-furaldehyde)<br>
+      Thiophene + CHCl₃/NaOH → 2-Thiophenecarbaldehyde<br>
+      Pyrrole → ring-opened glutaraldehyde derivatives
+    </div>
+    <div class="highlight-box green">
+      <strong>Vanillin Synthesis</strong>
+      2-Methoxyphenol (guaiacol) + CHCl₃/NaOH → Vanillin (3-methoxy-4-hydroxybenzaldehyde). Ortho of OH is blocked by –OCH₃, so CHO goes to para position relative to –OCH₃.
+    </div>
+    <div class="mol-rxn">
+      <div class="mol-box"><canvas id="m-guaiacol" width="190" height="150" class="mol-canvas"></canvas><div class="mol-lbl">Guaiacol (2-methoxyphenol)</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">CHCl₃ / NaOH</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-vanillin" width="200" height="155" class="mol-canvas"></canvas><div class="mol-lbl">Vanillin</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(247,201,72,0.12)">💧</div>Dakin Reaction</div>
+    <div class="mol-rxn">
+      <div class="mol-box"><canvas id="m-o-hba" width="200" height="155" class="mol-canvas"></canvas><div class="mol-lbl">o-Hydroxybenzaldehyde</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">H₂O₂ / NaOH</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-catechol-d" width="190" height="150" class="mol-canvas"></canvas><div class="mol-lbl">Catechol (1,2-diol)</div></div>
+    </div>
+    <div class="highlight-box blue">
+      <strong>Substrate Rule</strong>
+      Only <strong>o- or p-hydroxy aldehydes</strong> undergo Dakin (m- does not).
+      o-HO-C₆H₄-CHO → <strong>catechol</strong> (1,2-benzenediol)
+      p-HO-C₆H₄-CHO → <strong>hydroquinone</strong> (1,4-benzenediol)
+    </div>
+    <div class="highlight-box green">
+      <strong>Mechanism</strong>
+      ① Phenoxide formation ② HOO⁻ (from H₂O₂ + NaOH) attacks C of CHO nucleophilically ③ 1,2-Aryl migration to peroxide O ④ Formate ester formed ⑤ Hydrolysis → catechol/hydroquinone + formate
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(224,92,123,0.12)">🏭</div>Industrial Preparation of Phenol</div>
+    <div class="stepper">
+      <div class="step"><div class="step-line"><div class="step-dot">A</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>Dow Process (from chlorobenzene)</h4>
+          <p>C₆H₅Cl + 2NaOH → 350°C, 300 atm → C₆H₅ONa + NaCl + H₂O → HCl → C₆H₅OH<br>
+          Nucleophilic Aromatic Substitution (NAS). Reactivity increases with electron-withdrawing groups at o/p.</p></div></div>
+      <div class="step"><div class="step-line"><div class="step-dot">B</div></div>
+        <div class="step-body"><h4>Cumene Hydroperoxide Process (industrial standard)</h4>
+          <p>① Benzene + propene → [H₃PO₄, 250°C] → Cumene (isopropylbenzene)<br>
+          ② Cumene + O₂ → [95–135°C] → Cumene hydroperoxide<br>
+          ③ Cumene hydroperoxide + H⁺ → <strong style="color:var(--accent)">Phenol + Acetone</strong><br>
+          By-product acetone is also commercially important.</p></div></div>
+    </div>
+    <div class="mol-rxn">
+      <div class="mol-box"><canvas id="m-cumene" width="200" height="155" class="mol-canvas"></canvas><div class="mol-lbl">Cumene</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">O₂ then H⁺</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-phenol-cum" width="180" height="150" class="mol-canvas"></canvas><div class="mol-lbl">Phenol</div></div>
+      <div class="rxn-plus">+</div>
+      <div class="mol-box"><canvas id="m-acetone" width="170" height="130" class="mol-canvas"></canvas><div class="mol-lbl">Acetone</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ETHERS ═══════════════ -->
+<div class="section" id="section-ethers">
+  <div class="section-hero">
+    <div class="section-title"><span class="tag">Chapter 05</span>Ethers — Preparation & Reactions</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(94,231,176,0.12)">⚗️</div>Preparation of Ethers</div>
+    <div class="stepper">
+      <div class="step"><div class="step-line"><div class="step-dot">1</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>Alcohol + Alkene (Acid-catalysed)</h4>
+          <p>R–OH + R'–CH=CH₂ → [H⁺] → R–O–CH(CH₃)R' (Markovnikov addition of alcohol across alkene).</p></div></div>
+      <div class="step"><div class="step-line"><div class="step-dot">2</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>RX + Dry Ag₂O → Symmetrical Ether</h4>
+          <p>2 RX + Ag₂O → R–O–R + 2 AgX. Gives only symmetrical ethers. (Moist Ag₂O gives alcohol instead.)</p></div></div>
+      <div class="step"><div class="step-line"><div class="step-dot">3</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>Dehydration of Alcohols</h4>
+          <p><strong>140°C</strong> (intermolecular) → R–O–R (ether) + H₂O<br>
+          <strong>170°C</strong> (intramolecular) → R–CH=CH₂ (alkene) + H₂O<br>
+          Only for <strong>primary</strong> alcohols (2°/3° → elimination only). Cannot make mixed (unsymmetrical) ethers by this method.</p></div></div>
+      <div class="step"><div class="step-line"><div class="step-dot">4</div></div>
+        <div class="step-body"><h4>Williamson's Ether Synthesis — Most Versatile</h4>
+          <p>R–O⁻Na⁺ + R'–X → R–O–R' + NaX (SN2 mechanism)<br>
+          <strong>Rule:</strong> Alkyl halide MUST be primary (1°) to avoid E2 elimination.<br>
+          Alkoxide can be any (1°, 2°, 3°).<br>
+          <strong>More hindered group → make it the alkoxide; less hindered group → alkyl halide.</strong><br>
+          Example: To make tert-butyl ethyl ether → use tert-butoxide + ethyl halide (NOT tert-butyl halide + ethoxide, which gives elimination).</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(247,201,72,0.12)">💥</div>Cleavage of Ethers with HX</div>
+    <div class="highlight-box blue">
+      <strong>Stability in Base</strong>
+      Ethers are STABLE towards: NaOH, NH₃, NaH, H₂O at RT. No reaction with nucleophiles/bases alone.
+    </div>
+    <div class="highlight-box red">
+      <strong>Cleavage Conditions</strong>
+      Conc. HI or HBr (not HCl — too weak), 373 K (100°C).<br>
+      <strong>Cold HI:</strong> R–O–R + HI → R–I + R–OH<br>
+      <strong>Hot HI (excess):</strong> R–O–R + 2HI → 2R–I + H₂O
+    </div>
+    <table class="styled-table" style="margin-top:12px">
+      <thead><tr><th>Situation</th><th>Mechanism</th><th>Where I⁻ Attacks</th></tr></thead>
+      <tbody>
+        <tr><td>Both R groups are 1°</td><td>SN2</td><td>Smaller (less hindered) alkyl group</td></tr>
+        <tr><td>One R is 3°/allylic/benzylic</td><td>SN1</td><td>That same 3°/allylic/benzylic group (carbocation forms there, I⁻ attacks it)</td></tr>
+        <tr><td>Aryl ether (Ar–O–R)</td><td>SN2 on alkyl only</td><td>Alkyl–O bond ONLY. Ar–O bond is NEVER cleaved. Product: Ar–OH + R–I</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight-box yellow">
+      <strong>t-BuOMe — Classic JEE Case</strong>
+      t-BuOMe + <strong>Aqueous HI</strong> → SN1 → t-Bu⁺ forms → I⁻ attacks → <strong>t-BuI + MeOH</strong><br>
+      t-BuOMe + <strong>Anhydrous HI</strong> → SN2 → I⁻ attacks LESS hindered Me → <strong>t-BuOH + MeI</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(123,159,255,0.12)">🔗</div>Ether Structure Visualisation</div>
+    <div class="mol-rxn">
+      <div class="mol-box"><canvas id="m-dme" width="170" height="130" class="mol-canvas"></canvas><div class="mol-lbl">Dimethyl ether (COC)</div></div>
+      <div class="mol-box" style="margin-left:16px"><canvas id="m-dee" width="200" height="145" class="mol-canvas"></canvas><div class="mol-lbl">Diethyl ether (CCOCC)</div></div>
+      <div class="mol-box" style="margin-left:16px"><canvas id="m-mtbe" width="200" height="150" class="mol-canvas"></canvas><div class="mol-lbl">MTBE (COC(C)(C)C)</div></div>
+    </div>
+    <div class="mol-rxn" style="margin-top:10px">
+      <div class="mol-box"><canvas id="m-thf-eth" width="170" height="140" class="mol-canvas"></canvas><div class="mol-lbl">THF (C1CCCO1)</div></div>
+      <div class="mol-box" style="margin-left:16px"><canvas id="m-furan-eth" width="170" height="140" class="mol-canvas"></canvas><div class="mol-lbl">Furan (c1ccoc1)</div></div>
+      <div class="mol-box" style="margin-left:16px"><canvas id="m-dioxane" width="180" height="145" class="mol-canvas"></canvas><div class="mol-lbl">1,4-Dioxane (C1COCCO1)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ EPOXIDES ═══════════════ -->
+<div class="section" id="section-epoxides">
+  <div class="section-hero">
+    <div class="section-title"><span class="tag">Chapter 06</span>Epoxidation & Reactions of Epoxides</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(94,231,176,0.12)">⚗️</div>Methods of Epoxide Preparation</div>
+    <div class="stepper">
+      <div class="step"><div class="step-line"><div class="step-dot">1</div><div class="step-connector"></div></div>
+        <div class="step-body">
+          <h4>Peroxy Acid Epoxidation (Stereospecific)</h4>
+          <p>Alkene + RCO₃H (m-CPBA, peracetic acid) → Epoxide + RCOOH<br>
+          <strong>Syn addition</strong> (O delivered to one face). Stereospecific — cis-alkene gives cis-epoxide; trans-alkene gives trans-epoxide.</p>
+        </div>
+      </div>
+      <div class="step"><div class="step-line"><div class="step-dot">2</div><div class="step-connector"></div></div>
+        <div class="step-body">
+          <h4>Base-Catalysed Ring Closure of Vicinal Halohydrin</h4>
+          <p>HO–C–C–Br + NaOH → Epoxide + NaBr + H₂O (intramolecular SN2 by alkoxide on adjacent C–Br)</p>
+        </div>
+      </div>
+      <div class="step"><div class="step-line"><div class="step-dot">3</div></div>
+        <div class="step-body">
+          <h4>Direct Oxidation of Ethylene</h4>
+          <p>CH₂=CH₂ + ½ O₂ → [Ag catalyst, 250–400°C] → Oxirane (ethylene oxide)</p>
+        </div>
+      </div>
+    </div>
+    <div class="mol-rxn" style="margin-top:14px">
+      <div class="mol-box"><canvas id="m-oxirane" width="160" height="130" class="mol-canvas"></canvas><div class="mol-lbl">Oxirane (C1CO1)</div></div>
+      <div class="mol-box" style="margin-left:16px"><canvas id="m-propox" width="175" height="140" class="mol-canvas"></canvas><div class="mol-lbl">Propylene oxide (CC1CO1)</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon" style="background:rgba(247,201,72,0.12)">⚡</div>Ring Opening of Epoxides</div>
+    <div class="compare-toggle" style="margin-bottom:16px">
+      <button class="cmp-btn active" onclick="showEpoxide('acid',this)">Acid Catalysed</button>
+      <button class="cmp-btn" onclick="showEpoxide('base',this)">Base Catalysed</button>
+      <button class="cmp-btn" onclick="showEpoxide('both',this)">Compare Both</button>
+    </div>
+    <div id="epoxide-acid" class="epoxide-panel">
+      <div class="highlight-box green">
+        <strong>Acid-Catalysed — Nu attacks MORE Substituted Carbon</strong>
+        H⁺ protonates the epoxide O → weakens both C–O bonds → carbocation character develops more at more substituted C → nucleophile attacks there (SN1-like character).<br><br>
+        Example: Propylene oxide + HBr (acid) → Br at C2 (more sub) → 1-bromo-2-propanol → excess HBr → 1,2-dibromopropane
+      </div>
+    </div>
+    <div id="epoxide-base" class="epoxide-panel" style="display:none">
+      <div class="highlight-box blue">
+        <strong>Base-Catalysed — Nu attacks LESS Substituted Carbon</strong>
+        Strong nucleophile (RO⁻, OH⁻) attacks via SN2 → backside attack at less hindered (less substituted) C → inversion at that C.<br><br>
+        Example: EtO⁻ + propylene oxide → EtO–CH₂–CH(OH)–CH₃ (attack at C1, the less sub carbon)
+      </div>
+    </div>
+    <div id="epoxide-both" class="epoxide-panel" style="display:none">
+      <table class="styled-table">
+        <thead><tr><th>Condition</th><th>Mechanism</th><th>Nu attacks</th><th>Stereochemistry</th></tr></thead>
+        <tbody>
+          <tr><td>Acid (H⁺/HX)</td><td>SN1-like</td><td><strong>More substituted</strong> C</td><td>Racemisation possible</td></tr>
+          <tr><td>Base (RO⁻/OH⁻)</td><td>SN2</td><td><strong>Less substituted</strong> C</td><td>Inversion at attacked C</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight-box yellow" style="margin-top:12px">
+        <strong>Mnemonic</strong>
+        <strong>A</strong>cid → <strong>A</strong>ttacks <strong>M</strong>ore substituted &nbsp;|&nbsp; <strong>B</strong>ase → <strong>B</strong>acks away to <strong>L</strong>ess substituted (SN2)
+      </div>
+    </div>
+    <div class="mol-rxn" style="margin-top:14px">
+      <div class="mol-box"><canvas id="m-propox2" width="175" height="140" class="mol-canvas"></canvas><div class="mol-lbl">Propylene oxide</div></div>
+      <div class="rxn-mid"><div class="rxn-cond">HBr (acid)</div><div class="rxn-arrow-sym">→</div></div>
+      <div class="mol-box"><canvas id="m-bromohydrin" width="200" height="150" class="mol-canvas"></canvas><div class="mol-lbl">1-Bromo-2-propanol (Br at more sub C2)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FLASHCARDS ═══════════════ -->
+<div class="section" id="section-flashcards">
+  <div class="section-hero">
+    <div class="section-title"><span class="tag">Study Tool</span>Flashcards — Click to Flip</div>
+  </div>
+  <div class="flashcard-container">
+    <div class="flashcard" id="mainFlashcard" onclick="flipCard()">
+      <div class="flashcard-face flashcard-front">
+        <div class="flashcard-label">Question</div>
+        <div class="flashcard-content" id="fcFront"></div>
+      </div>
+      <div class="flashcard-face flashcard-back">
+        <div class="flashcard-label">Answer</div>
+        <div class="flashcard-content" id="fcBack" style="font-size:0.9rem;text-align:left;width:100%;font-family:'DM Mono',monospace"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flashcard-nav">
+    <button class="fc-btn" onclick="prevCard()">← Prev</button>
+    <div class="fc-counter" id="fcCounter">1 / 60</div>
+    <button class="fc-btn" onclick="nextCard()">Next →</button>
+  </div>
+  <div class="fc-category" id="fcCat" style="text-align:center;margin-top:8px"></div>
+</div>
+
+<!-- ═══════════════ QUIZ ═══════════════ -->
+<div class="section" id="section-quiz">
+  <div class="section-hero">
+    <div class="section-title"><span class="tag">Test Yourself</span>Quiz — All Topics</div>
+  </div>
+  <div id="quiz-container"></div>
+  <button class="quiz-reset-btn" onclick="resetQuiz()">↺ Reset Quiz</button>
+</div>
+
+</main>
+<script>
+// ─── NAV ───────────────────────────────────────────────────────────────────
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ─── EPOXIDE TOGGLE ────────────────────────────────────────────────────────
+function showEpoxide(mode, btn) {
+  ['acid','base','both'].forEach(m => {
+    document.getElementById('epoxide-' + m).style.display = m === mode ? '' : 'none';
+  });
+  btn.closest('.compare-toggle').querySelectorAll('.cmp-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ─── SMILES DRAWER ─────────────────────────────────────────────────────────
+const SD_THEME = {
+  C: '#e8eaf2', O: '#5ee7b0', N: '#7b9fff', H: '#7a8099',
+  S: '#f7c948', F: '#5ee7b0', Cl: '#5ee7b0', Br: '#e05c7b',
+  I: '#c07fff', B: '#f7c948', P: '#f7c948', BACKGROUND: 'transparent'
+};
+
+let sd;
+function initSD() {
+  if (typeof SmilesDrawer === 'undefined') { setTimeout(initSD, 300); return; }
+  sd = new SmilesDrawer.Drawer({ width: 220, height: 160, bondThickness: 1.4,
+    fontSizeLarge: 13, fontSizeSmall: 9, themes: { dark: SD_THEME } });
+  renderAll();
+}
+
+function drawMol(id, smiles, w, h) {
+  const c = document.getElementById(id);
+  if (!c || !sd) return;
+  if (w) c.width = w; if (h) c.height = h;
+  SmilesDrawer.parse(smiles, tree => sd.draw(tree, c, 'dark', false),
+    () => { if(c.parentElement) c.parentElement.style.opacity = '0.4'; });
+}
+
+// ─── MOLECULE GRIDS ────────────────────────────────────────────────────────
+const OH_COUNT_MOLS = [
+  { id:'ohc-1', smiles:'CCO',             name:'Ethanol',         sub:'Monohydric', w:160, h:120 },
+  { id:'ohc-2', smiles:'OCCO',            name:'Ethylene glycol', sub:'Dihydric',   w:180, h:130 },
+  { id:'ohc-3', smiles:'OCC(O)CO',        name:'Glycerol',        sub:'Trihydric',  w:200, h:140 },
+];
+const CARBON_TYPE_MOLS = [
+  { id:'ct-1', smiles:'CCO',          name:'Ethanol',         sub:'1° Primary',   w:160, h:120 },
+  { id:'ct-2', smiles:'CC(O)C',       name:'Propan-2-ol',     sub:'2° Secondary', w:180, h:130 },
+  { id:'ct-3', smiles:'CC(C)(C)O',    name:'tert-Butanol',    sub:'3° Tertiary',  w:180, h:130 },
+];
+const ETHER_MOLS = [
+  { id:'eth-1', smiles:'COC',         name:'Dimethyl ether',  sub:'Symmetrical',  w:160, h:120 },
+  { id:'eth-2', smiles:'CCOCC',       name:'Diethyl ether',   sub:'Symmetrical',  w:200, h:140 },
+  { id:'eth-3', smiles:'COC(C)C',     name:'MeOiPr',          sub:'Unsymmetrical',w:200, h:140 },
+  { id:'eth-4', smiles:'C1CO1',       name:'Oxirane',         sub:'3-membered',   w:155, h:120 },
+  { id:'eth-5', smiles:'C1CCCO1',     name:'THF',             sub:'5-membered',   w:160, h:125 },
+  { id:'eth-6', smiles:'c1ccoc1',     name:'Furan',           sub:'Aromatic 5-m', w:160, h:125 },
+];
+const PHENOL_MOLS = [
+  { id:'ph-1',  smiles:'Oc1ccccc1',        name:'Phenol',        sub:'Monohydric', w:175, h:140 },
+  { id:'ph-2',  smiles:'Cc1ccccc1O',       name:'o-Cresol',      sub:'Monohydric', w:185, h:145 },
+  { id:'ph-3',  smiles:'Cc1ccc(O)cc1',     name:'p-Cresol',      sub:'Monohydric', w:185, h:145 },
+  { id:'ph-4',  smiles:'Oc1ccccc1O',       name:'Catechol',      sub:'1,2-Diol',   w:185, h:145 },
+  { id:'ph-5',  smiles:'Oc1cccc(O)c1',     name:'Resorcinol',    sub:'1,3-Diol',   w:185, h:145 },
+  { id:'ph-6',  smiles:'Oc1ccc(O)cc1',     name:'Hydroquinone',  sub:'1,4-Diol',   w:185, h:145 },
+];
+
+function buildGrid(containerId, mols) {
+  const g = document.getElementById(containerId);
+  if (!g) return;
+  g.innerHTML = mols.map(m =>
+    `<div class="mol-card">
+       <canvas id="${m.id}" class="mol-canvas" width="${m.w}" height="${m.h}"></canvas>
+       <div class="mol-card-name">${m.name}</div>
+       <div class="mol-card-sub">${m.sub}</div>
+     </div>`).join('');
+}
+
+// ─── PREP RXNS GRID ────────────────────────────────────────────────────────
+const PHENOL_PREPS = [
+  { name:'From Diazonium Salt', eq:'ArNH₂ →[NaNO₂/HCl, 0°C]→ ArN₂⁺Cl⁻ →[warm H₂O]→ ArOH',
+    detail:'Aryl primary amine diazotised at 0–5°C (stable unlike alkyl). Warm water hydrolyses diazonium → phenol. Aryl diazonium stable at low T (resonance with ring).' },
+  { name:'From Benzene Sulphonic Acid', eq:'C₆H₆ →[H₂SO₄]→ C₆H₅SO₃H →[NaOH, fuse]→ C₆H₅ONa →[HCl]→ C₆H₅OH',
+    detail:'Sulphonation then alkali fusion of sodium sulphonate. Classical industrial method.' },
+  { name:'Decarboxylation', eq:'Salicylic acid + NaOH + CaO →[Δ]→ Phenol + Na₂CO₃ + CO₂',
+    detail:'Hydroxy acid loses CO₂ (decarboxylation). CaO helps. Not widely used industrially.' },
+  { name:'Grignard + O₂', eq:'C₆H₅MgBr + O₂ → C₆H₅OMgBr →[H⁺/H₂O]→ C₆H₅OH',
+    detail:'Phenyl magnesium bromide reacts with dry O₂ (single electron transfer). Limited preparative use.' },
+  { name:'Direct Oxidation of Benzene', eq:'C₆H₆ + [O] →[V₂O₅, 300°C]→ C₆H₅OH',
+    detail:'Catalytic oxidation over vanadium pentoxide. Industrial but low selectivity vs. maleic anhydride.' },
+  { name:'Dow Process (Industrial)', eq:'C₆H₅Cl + 2NaOH →[350°C, 300 atm]→ C₆H₅ONa →[HCl]→ C₆H₅OH',
+    detail:'NAS (Nucleophilic Aromatic Substitution). Electron-withdrawing groups at o/p increase reactivity. No catalyst needed at high T & P.' },
+  { name:'Cumene Hydroperoxide Process (Industrial)', eq:'Benzene + propene →[H₃PO₄]→ Cumene →[O₂]→ CuOOH →[H⁺]→ Phenol + Acetone',
+    detail:'Most important industrial route. By-product: acetone (also commercially valuable). Rearrangement of cumene hydroperoxide via acid catalysis is the key step.' },
+];
+
+function buildPhenolPrepGrid() {
+  const g = document.getElementById('phenol-prep-grid');
+  if (!g) return;
+  g.innerHTML = PHENOL_PREPS.map((r, i) =>
+    `<div class="rxn-card" onclick="toggleRxnCard(this)">
+       <div class="rxn-name">${r.name}</div>
+       <div class="rxn-eq">${r.eq}</div>
+       <div class="rxn-detail">${r.detail}</div>
+     </div>`).join('');
+}
+
+function toggleRxnCard(el) {
+  el.querySelector('.rxn-detail').classList.toggle('open');
+}
+
+// ─── RENDER ALL MOLECULES ──────────────────────────────────────────────────
+function renderAll() {
+  buildGrid('grid-oh-count', OH_COUNT_MOLS);
+  buildGrid('grid-carbon-type', CARBON_TYPE_MOLS);
+  buildGrid('grid-ethers', ETHER_MOLS);
+  buildGrid('grid-phenols', PHENOL_MOLS);
+  buildPhenolPrepGrid();
+
+  // After grids are built, draw all
+  setTimeout(() => {
+    [...OH_COUNT_MOLS, ...CARBON_TYPE_MOLS, ...ETHER_MOLS, ...PHENOL_MOLS].forEach(m =>
+      drawMol(m.id, m.smiles, m.w, m.h));
+
+    const pairs = [
+      ['m-methanol','CO',160,120],['m-ethanol-ov','CCO',180,130],
+      ['m-propene','CC=C',170,130],['m-propan2ol','CC(O)C',180,130],
+      ['m-propene2','CC=C',170,130],['m-propan1ol','CCCO',180,130],
+      ['m-propene3','CC=C',170,130],['m-propan2ol-b','CC(O)C',180,130],
+      ['m-grign-1','C=O',150,110],['m-grign-2','CCO',180,130],
+      ['m-pinacol','OC(C)(C)C(C)(C)O',220,160],
+      ['m-pinacolone','CC(=O)C(C)(C)C',220,160],
+      ['m-phenol-n','Oc1ccccc1',180,150],
+      ['m-o-nitrophenol','Oc1ccccc1[N+](=O)[O-]',190,150],
+      ['m-p-nitrophenol','Oc1ccc([N+](=O)[O-])cc1',190,150],
+      ['m-phenol-n2','Oc1ccccc1',180,150],
+      ['m-picric','Oc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]',220,170],
+      ['m-phenol-br1','Oc1ccccc1',180,150],
+      ['m-tribromophenol','Oc1c(Br)cc(Br)cc1Br',210,165],
+      ['m-phenol-k','Oc1ccccc1',180,150],
+      ['m-salicylic','OC(=O)c1ccccc1O',200,155],
+      ['m-salicylic2','OC(=O)c1ccccc1O',200,155],
+      ['m-aspirin','CC(=O)Oc1ccccc1C(=O)O',220,165],
+      ['m-phenol-zn','Oc1ccccc1',180,150],
+      ['m-benzene-prod','c1ccccc1',170,140],
+      ['m-phenol-rt','Oc1ccccc1',180,150],
+      ['m-salicylaldehyde','O=Cc1ccccc1O',200,155],
+      ['m-guaiacol','COc1ccccc1O',190,150],
+      ['m-vanillin','COc1cc(C=O)ccc1O',200,155],
+      ['m-o-hba','O=Cc1ccccc1O',200,155],
+      ['m-catechol-d','Oc1ccccc1O',190,150],
+      ['m-cumene','CC(C)c1ccccc1',200,155],
+      ['m-phenol-cum','Oc1ccccc1',180,150],
+      ['m-acetone','CC(C)=O',170,130],
+      ['m-dme','COC',170,130],['m-dee','CCOCC',200,145],
+      ['m-mtbe','COC(C)(C)C',200,150],
+      ['m-thf-eth','C1CCCO1',170,140],['m-furan-eth','c1ccoc1',170,140],
+      ['m-dioxane','C1COCCO1',180,145],
+      ['m-oxirane','C1CO1',160,130],['m-propox','CC1CO1',175,140],
+      ['m-propox2','CC1CO1',175,140],
+      ['m-bromohydrin','CC(Br)CO',200,150],
+    ];
+    pairs.forEach(([id, smi, w, h]) => drawMol(id, smi, w, h));
+  }, 200);
+}
+
+// ─── BP TREND BARS ─────────────────────────────────────────────────────────
+function buildBPBars() {
+  const bars = [
+    { label: 'Methanol (CH₄O)', bp: 65,  max: 200, color: '#5ee7b0' },
+    { label: 'Ethanol (C₂H₆O)',  bp: 78,  max: 200, color: '#5ee7b0' },
+    { label: 'n-Propanol',       bp: 97,  max: 200, color: '#5ee7b0' },
+    { label: 'n-Butanol',        bp: 118, max: 200, color: '#f7c948' },
+    { label: 'sec-Butanol',      bp: 100, max: 200, color: '#f7c948' },
+    { label: 'tert-Butanol',     bp: 83,  max: 200, color: '#e05c7b' },
+    { label: 'Ethylene glycol',  bp: 197, max: 200, color: '#7b9fff' },
+    { label: 'Diethyl ether',    bp: 35,  max: 200, color: '#7a8099' },
+  ];
+  const wrap = document.getElementById('bp-bars');
+  if (!wrap) return;
+  wrap.innerHTML = `<p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);margin-bottom:12px;letter-spacing:0.5px">BOILING POINTS (°C) — Note branching lowers BP; more OH groups raise BP</p>`
+    + bars.map(b => `
+    <div class="trend-bar-wrap">
+      <div class="trend-label">${b.label}</div>
+      <div class="trend-track">
+        <div class="trend-bar" style="width:${(b.bp/b.max)*100}%;background:${b.color}">
+          ${b.bp}°C
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ─── FLASHCARDS DATA ───────────────────────────────────────────────────────
+const CARDS = [
+  { cat:'Tests', q:'What is Lucas reagent? Results for 1°, 2°, 3° alcohols?',
+    a:'Reagent: Conc. HCl + anhydrous ZnCl₂\n\n3° → Immediate turbidity (SN1)\n2° → Turbidity in 5–10 min\n1° → No turbidity at RT (SN2, needs heating)' },
+  { cat:'Tests', q:'Victor–Meyer test: What colour does each alcohol give?',
+    a:'1° → Red (Nitrolic acid, soluble in NaOH)\n2° → Blue (Pseudonitrol, insoluble)\n3° → Colourless (no reaction with HNO₂)' },
+  { cat:'Tests', q:'Victor–Meyer test: write the 4 steps in order.',
+    a:'① ROH + HI → RI\n② RI + AgNO₂ → R–NO₂\n③ R–NO₂ + HNO₂ → nitroso compound\n④ + NaOH → coloured product (1°=red, 2°=blue, 3°=none)' },
+  { cat:'Tests', q:'CAN test: what does it detect and what is the colour change?',
+    a:'Detects –OH group (phenol OR aliphatic alcohol)\nReagent: (NH₄)₂[Ce(NO₃)₆]\nPositive result: Wine red precipitate' },
+  { cat:'Tests', q:'Dichromate test: what happens with 1°, 2°, 3° alcohols?',
+    a:'1° → K₂Cr₂O₇ turns GREEN (Cr⁶⁺→Cr³⁺); product = carboxylic acid\n2° → Turns GREEN; product = ketone\n3° → NO colour change (stays orange)' },
+  { cat:'Preparation', q:'BH₃/THF then H₂O₂/NaOH: what are 5 key features?',
+    a:'① 3 sub-steps (mono→di→tri-alkylborane)\n② Electrophilic addition\n③ Concerted single step via 4-membered cyclic TS\n④ Anti-Markovnikov + syn addition\n⑤ Each BH₃ reacts with 3 alkene molecules' },
+  { cat:'Preparation', q:'Oxymercuration–demercuration: Markovnikov or anti? Rearrangement?',
+    a:'Markovnikov (OH to more substituted C)\nNO rearrangement (no free carbocation)\nAnti addition (water attacks from backside)\nIf ROH instead of H₂O → ether product' },
+  { cat:'Preparation', q:'What does hydroboration of a TERMINAL alkyne give vs. acid hydration?',
+    a:'BH₃/THF then H₂O₂/NaOH:\n  Terminal alkyne → ALDEHYDE\n\nH₂SO₄/HgSO₄/H₂O (Kucherov):\n  Terminal alkyne → KETONE (Markovnikov)' },
+  { cat:'Preparation', q:'NaBH₄ vs LiAlH₄: which functional groups does NaBH₄ NOT reduce?',
+    a:'NaBH₄ does NOT reduce:\n• COOH\n• Lactones (cyclic esters)\n• Anhydrides\n\nLiAlH₄ reduces ALL of these (and more).' },
+  { cat:'Preparation', q:'B₂H₆ (borane): what is it uniquely selective for?',
+    a:'Selectively reduces COOH in presence of other groups\n\nDoes NOT reduce: –COX, –NO₂, –RX\nDoes reduce: CHO, C=O, COOH, amide' },
+  { cat:'Preparation', q:'What is MPV reduction? Its reagent, mechanism, and reverse?',
+    a:'Meerwein–Ponndorf–Verley:\nReagent: Al(OiPr)₃ + isopropanol\nMechanism: 6-membered cyclic TS (transfer hydrogenation)\nKetone → 2° alcohol + acetone\n\nReverse = Oppenauer oxidation [Al(OtBu)₃ + acetone]' },
+  { cat:'Preparation', q:'Grignard + HCHO, R\'CHO, R\'COR\' → what alcohol type each?',
+    a:'RMgX + HCHO → 1° alcohol (R–CH₂OH)\nRMgX + R\'CHO → 2° alcohol (R\'RCHOH)\nRMgX + R\'COR\' → 3° alcohol\nRMgX + acyl halide/ester → 3° (double addition)' },
+  { cat:'Preparation', q:'Dehydration of ethanol: 140°C vs 170°C product?',
+    a:'140°C (intermolecular dehydration):\n  2 EtOH → Et–O–Et + H₂O  [Ether]\n\n170°C (intramolecular dehydration):\n  EtOH → CH₂=CH₂ + H₂O  [Alkene]\n\nOnly 1° alcohols; cannot make mixed ethers this way.' },
+  { cat:'Preparation', q:'Demjanov reaction: what is the electrophile and what is the intermediate?',
+    a:'R–NH₂ + HNO₂ → [R–N≡N]⁺ → R⁺ + N₂ → ROH\n\nElectrophile: NO⁺\nIntermediate: Carbocation (rearrangement possible!)\nAlkyl diazonium: UNSTABLE (cannot isolate)\nAryl diazonium: stable at 0–5°C' },
+  { cat:'Chemical Properties', q:'Pinacol–Pinacolone: name the 4 mechanism steps.',
+    a:'① Protonation of –OH by H⁺\n② Dehydration → 3° carbocation (most stable)\n③ 1,2-shift (methyl migration) → oxocarbenium ion\n④ Deprotonation → pinacolone' },
+  { cat:'Chemical Properties', q:'Migration aptitude order in Pinacol rearrangement?',
+    a:'p-Anisyl > p-Tolyl > m-Tolyl > Phenyl >\n–CMe₃ > –CH₂Me > –Me\n\nAryl > Alkyl\nElectron donors on aryl increase migration aptitude.' },
+  { cat:'Chemical Properties', q:'PCC: what does it do to 1°, 2°, 3° alcohols?',
+    a:'1° alcohol → ALDEHYDE (stops; does NOT oxidise to acid)\n2° alcohol → KETONE\n3° alcohol → NO reaction\n\n(Mild oxidant; contrast: K₂Cr₂O₇/H⁺ takes 1° → acid)' },
+  { cat:'Chemical Properties', q:'MnO₂: what does it selectively oxidise?',
+    a:'ONLY allylic or benzylic alcohols\n1° allylic/benzylic → Aldehyde\n2° allylic/benzylic → Ketone\n\nNo effect on: 3° alcohols, isolated C=C bonds' },
+  { cat:'Chemical Properties', q:'HIO₄: what does it react with? Mechanism type?',
+    a:'Cleaves 1,2-diols (vicinal diols) only\nR–C(OH)–C(OH)–R\' → R–CHO + O=CR\'\n\nMechanism: cyclic periodate ester → concerted C–C cleavage\nSimilar: Pb(OAc)₄ and NaIO₄' },
+  { cat:'Chemical Properties', q:'Semi-pinacol rearrangement: what leaving groups trigger it?',
+    a:'Any leaving group OTHER than –OH₂⁺:\n• Ag⁺ (halide acceptor for Cl⁻/Br⁻)\n• SbCl₅ (Lewis acid, halide acceptor)\n• NaNO₂/HCl (converts –NH₂ → –N₂⁺)' },
+  { cat:'Phenols', q:'o-Nitrophenol vs p-Nitrophenol: why can they be separated by steam distillation?',
+    a:'o-Nitrophenol: INTRAMOLECULAR H-bond (OH···NO₂ within molecule)\n→ Less intermolecular association → more volatile → steam distillable\n\np-Nitrophenol: INTERMOLECULAR H-bond\n→ Less volatile → stays in residue' },
+  { cat:'Phenols', q:'Phenol + Br₂/H₂O gives what product? Why different from CS₂?',
+    a:'H₂O → 2,4,6-Tribromophenol (white precipitate) + 3HBr\n(Partial ionisation → phenoxide → highly activated → trisubstitution)\n\nCS₂/CHCl₃ → mono-bromophenol (o+p mixture)\n(Low polarity, no phenoxide, less activated)' },
+  { cat:'Phenols', q:'Sulphonation of phenol: temperature control?',
+    a:'25°C → ortho-hydroxybenzene sulphonic acid (kinetic product)\n100°C → para-hydroxybenzene sulphonic acid (thermodynamic product)' },
+  { cat:'Phenols', q:'Kolbe reaction: NaOH vs KOH — which gives ortho/para?',
+    a:'NaOH → Ortho major (Na⁺ chelates COO⁻ and OH, directs to ortho)\nKOH → Para major (K⁺ is bulkier → steric preference for para)' },
+  { cat:'Phenols', q:'Reimer–Tiemann: CHCl₃ gives what product? CCl₄ gives what?',
+    a:'CHCl₃ + NaOH → :CCl₂ (RDS) → o-Hydroxybenzaldehyde (salicylaldehyde)\nCCl₄ + NaOH → :CCl₂ → o-Hydroxybenzoic acid (salicylic acid)\n\nBoth via dichlorocarbene. NaOH → ortho; KOH → para.' },
+  { cat:'Phenols', q:'What is "Abnormal Reimer–Tiemann"? On which heterocycles?',
+    a:'Occurs on 5-membered heterocycles:\n• Furan → Furfural (2-furaldehyde)\n• Thiophene → 2-Thiophenecarbaldehyde\n• Pyrrole → ring-opened glutaraldehyde derivatives\n(Different mechanism path)' },
+  { cat:'Phenols', q:'Dakin reaction: what substrate is required? What is the mechanism type?',
+    a:'Only o- or p-HYDROXY ALDEHYDES react (m- does not).\n\no-HO-C₆H₄-CHO → Catechol\np-HO-C₆H₄-CHO → Hydroquinone\n\nMechanism: HOO⁻ attacks CHO → 1,2-aryl shift → formate ester → hydrolysis' },
+  { cat:'Phenols', q:'Aspirin: reagents, starting material, IUPAC name.',
+    a:'Salicylic acid + (CH₃CO)₂O (acetic anhydride)\n→ [Pyridine catalyst] → Aspirin + CH₃COOH\n\nIUPAC: 2-Acetoxybenzoic acid (acetylsalicylic acid)' },
+  { cat:'Phenols', q:'IPSO substitution: which groups are displaced? By what?',
+    a:'–COOH and –SO₃H undergo IPSO substitution\n–COOH displaced by Br₂ (decarboxylative halogenation)\n–SO₃H displaced by H⁺ (protodesuphonation)\n\nExample: o-HBA + Br₂ → o-bromophenol + CO₂' },
+  { cat:'Phenols', q:'Phenol with Na, NaOH, NaHCO₃, Na₂CO₃: reactions?',
+    a:'+ Na → Sodium phenoxide + H₂↑\n+ NaOH → Sodium phenoxide + H₂O (PhOH acidic enough)\n+ NaHCO₃ → NO REACTION (PhOH < H₂CO₃ in acidity)\n+ Na₂CO₃ → NO REACTION' },
+  { cat:'Phenols', q:'Phenol + Zn dust? Phenol + NH₃/ZnCl₂?',
+    a:'+ Zn dust (Δ) → Benzene + ZnO (reduction)\n+ NH₃/ZnCl₂ (Δ, pressure) → Aniline + H₂O (amination)' },
+  { cat:'Phenols', q:'Cumene process: all 3 steps + by-product.',
+    a:'① Benzene + propene →[H₃PO₄, 250°C]→ Cumene\n② Cumene + O₂ →[95–135°C]→ Cumene hydroperoxide\n③ CHP →[H⁺]→ Phenol + Acetone\n\nBy-product: ACETONE (also commercially valuable)' },
+  { cat:'Phenols', q:'Dow process for phenol: conditions and reaction type.',
+    a:'C₆H₅Cl + 2NaOH →[350°C, 300 atm]→ C₆H₅ONa + NaCl\nC₆H₅ONa + HCl → C₆H₅OH\n\nType: Nucleophilic Aromatic Substitution (NAS)\nEWG groups at o/p accelerate the rate.' },
+  { cat:'Ethers', q:'Williamson synthesis: which part must be 1°? Why?',
+    a:'ALKYL HALIDE must be primary (1°)\n(2° or 3° alkyl halides → E2 elimination by alkoxide)\n\nAlkoxide can be any (1°, 2°, 3°)\nMore hindered group → make it the alkoxide\nLess hindered group → make it the alkyl halide' },
+  { cat:'Ethers', q:'Ether stability: which reagents do NOT cleave ethers?',
+    a:'Ethers are STABLE towards:\n• NaOH (base)\n• NH₃ (base)\n• NaH (strong base)\n• H₂O at RT\n\nCleavage requires: conc. HI or HBr at 373 K' },
+  { cat:'Ethers', q:'Cold HI vs hot excess HI with an ether: products?',
+    a:'Cold HI: R–O–R + HI → R–I + R–OH\nHot excess HI: R–O–R + 2HI → 2R–I + H₂O\n(R–OH formed in first step reacts with second HI)' },
+  { cat:'Ethers', q:'When does ether cleavage go SN1 vs SN2?',
+    a:'SN2: both R groups are 1° → I⁻ attacks SMALLER/less hindered alkyl\nSN1: one R is 3°/allylic/benzylic → carbocation forms there, I⁻ attacks it\nAryl ether: ONLY alkyl–O cleaved; Ar–O NEVER breaks → Ar–OH + R–I' },
+  { cat:'Ethers', q:'t-BuOMe + aqueous HI vs anhydrous HI: mechanism and products?',
+    a:'Aqueous HI → SN1:\n  t-Bu⁺ forms (stable) → I⁻ attacks → t-BuI + MeOH\n\nAnhydrous HI → SN2:\n  I⁻ attacks less hindered Me → t-BuOH + MeI' },
+  { cat:'Ethers', q:'Aryl ether (Ph–O–R) + HI: which bond is cleaved?',
+    a:'ONLY the Alkyl–O bond is cleaved\nPh–O bond NEVER cleaved (cannot form Ar–X by SN1 or SN2)\n\nProducts: Ph–OH + R–I' },
+  { cat:'Epoxides', q:'Epoxide ring opening: acid vs base — which carbon does nucleophile attack?',
+    a:'Acid (H⁺): Nu attacks MORE SUBSTITUTED C\n(Carbocation stability, SN1-like)\n\nBase (RO⁻/OH⁻): Nu attacks LESS SUBSTITUTED C\n(SN2, steric control)\n\nMnemonic: Acid→More, Base→Less' },
+  { cat:'Epoxides', q:'3 methods to make epoxides.',
+    a:'① Peroxy acid + alkene → epoxide (syn, stereospecific)\n② Base ring-closure of vicinal halohydrin (intramolecular SN2)\n③ CH₂=CH₂ + ½O₂ →[Ag, 250–400°C]→ Oxirane' },
+  { cat:'Epoxides', q:'Propylene oxide + excess HBr (acidic): trace the products.',
+    a:'Acid conditions → Nu attacks more sub C2:\n① Propylene oxide + HBr → BrCH(CH₃)CH₂OH (1-bromo-2-propanol)\n② Excess HBr: 1-bromo-2-propanol + HBr → BrCH(CH₃)CH₂Br (1,2-dibromopropane)' },
+  { cat:'Structure', q:'Acidity order: RCOOH, H₂CO₃, PhOH, H₂O, ROH?',
+    a:'RCOOH > H₂CO₃ > PhOH > H₂O > ROH\n\nConsequences:\n• Phenol reacts with NaOH (not NaHCO₃/Na₂CO₃)\n• ROH reacts with Na metal (but not NaHCO₃)' },
+  { cat:'Structure', q:'Alcohol acidity order: MeOH, 1°, 2°, 3°?',
+    a:'CH₃OH > 1° > 2° > 3°\n\nMore alkyl groups → more electron donation → alkoxide less stable → weaker acid' },
+  { cat:'Structure', q:'Boiling point: branching effect + OH count effect?',
+    a:'Branching DECREASES BP (less surface area):\nn-BuOH (117°C) > sec-BuOH (100°C) > tert-BuOH (83°C)\n\nMore OH groups INCREASES BP (more H-bonding):\nEthylene glycol (197°C) >> Ethanol (78°C)' },
+  { cat:'Structure', q:'Thiol vs alcohol: which is more acidic? Which has lower BP?',
+    a:'Thiol is MORE ACIDIC (S is larger, better stabilises negative charge)\nThiol has LOWER BP (S–H···S H-bond much weaker than O–H···O)\n\nRSH < ROH in BP but RSH > ROH in acidity' },
+  { cat:'Structure', q:'Solubility rule: which alcohols are completely miscible with water?',
+    a:'C₁ to C₃ + tert-butanol (C₄) are completely miscible\nSolubility decreases with chain length thereafter\nC₄ > C₅ > C₆ > ... (decreasing)' },
+  { cat:'Structure', q:'Cyclic ethers: name for 3-membered, 4-membered, 5-membered (saturated), 5-membered (aromatic)?',
+    a:'3-membered: Oxirane (ethylene oxide / epoxide)\n4-membered: Oxetane (trimethylene oxide)\n5-membered (saturated): Oxolane (THF)\n5-membered (aromatic): Furan\n6-membered: 1,4-Dioxane' },
+  { cat:'Structure', q:'IUPAC name for MTBE? Its SMILES?',
+    a:'2-Methoxy-2-methylpropane\nSMILES: COC(C)(C)C\nCommon: Methyl tert-butyl ether\n(Used as fuel additive / anti-knock agent)' },
+  { cat:'Phenols', q:'Catechol, Resorcinol, Hydroquinone: positions of OH groups?',
+    a:'Catechol: 1,2 (ortho) → SMILES: Oc1ccccc1O\nResorcinol: 1,3 (meta) → SMILES: Oc1cccc(O)c1\nHydroquinone/Quinol: 1,4 (para) → SMILES: Oc1ccc(O)cc1' },
+  { cat:'Phenols', q:'Physical properties of phenol: state, MP, BP, colour change.',
+    a:'Colourless crystalline solid\nMP: 43°C, BP: 182°C\nTurns PINK on exposure to air and light (slow oxidation)\nSlightly soluble in water' },
+  { cat:'Preparation', q:'Bouveault–Blanc reduction: what is the reagent and what does it reduce?',
+    a:'Reagent: Na / C₂H₅OH (sodium in ethanol)\n\nReduces: Aldehyde → 1° alcohol\nKetone → 2° alcohol\nEster → 1° alcohol + ROH\nAcid halide → 1° alcohol' },
+  { cat:'Preparation', q:'What does crotonaldehyde give with LiAlH₄? Cinnamaldehyde?',
+    a:'Crotonaldehyde (CH₃CH=CHCHO) + LiAlH₄\n→ 1,2-addition → Crotyl alcohol (C=C intact)\n\nCinnamaldehyde (Ph–CH=CH–CHO) + LiAlH₄\n→ 1,4-addition → 3-Phenylpropan-1-ol (C=C reduced)' },
+  { cat:'Preparation', q:'Williamson: how to make tert-butyl ethyl ether? Which reagents?',
+    a:'Use: tert-BuO⁻Na⁺ + CH₃CH₂Br (ethyl bromide, 1°) → SN2 → t-Bu–O–Et\n\nNOT: t-BuBr + EtO⁻Na⁺ (t-BuBr → E2 elimination with alkoxide)\n\nRule: 3° → alkoxide; 1° → alkyl halide' },
+  { cat:'Chemical Properties', q:'Vanillin synthesis via Reimer–Tiemann: why does CHO go to para?',
+    a:'Starting material: 2-Methoxyphenol (guaiacol)\nOrtho positions of OH are blocked by –OCH₃ group\nSo dichlorocarbene attacks para to OH (which is also para to OCH₃)\n→ Vanillin (3-methoxy-4-hydroxybenzaldehyde)' },
+  { cat:'Chemical Properties', q:'Semi-pinacol vs Pinacol–Pinacolone: key difference?',
+    a:'Pinacol–Pinacolone:\n  1,2-diol + H⁺; leaving group = OH₂⁺\n\nSemi-pinacol:\n  Only ONE OH needed; leaving group is NOT OH₂⁺\n  (Cl⁻ removed by Ag⁺, or –N₂⁺ formed from –NH₂)\n  Same 1,2-shift mechanism' },
+  { cat:'Phenols', q:'Picric acid: name, structure, how it\'s made safely.',
+    a:'2,4,6-Trinitrophenol\nSMILES: Oc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]\n\nSafe route: Phenol → H₂SO₄ → 2,4-disulphophenol → conc. HNO₃ → Picric acid\n(Sulphonation first prevents direct ring oxidation by conc. HNO₃)' },
+  { cat:'Epoxides', q:'What is stereospecificity in peroxy acid epoxidation?',
+    a:'The O is delivered to ONE FACE of the alkene (syn addition)\n\ncis-alkene → cis-epoxide (both substituents on same face)\ntrans-alkene → trans-epoxide\n\nThis is STEREOSPECIFIC (not just stereoselective)' },
+];
+
+// ─── FLASHCARD LOGIC ───────────────────────────────────────────────────────
+let fcIdx = 0, fcFlipped = false;
+function updateCard() {
+  const c = CARDS[fcIdx];
+  document.getElementById('fcFront').textContent = c.q;
+  document.getElementById('fcBack').textContent = c.a;
+  document.getElementById('fcCounter').textContent = (fcIdx+1) + ' / ' + CARDS.length;
+  document.getElementById('fcCat').textContent = c.cat;
+  const card = document.getElementById('mainFlashcard');
+  card.classList.remove('flipped');
+  fcFlipped = false;
+}
+function flipCard() { fcFlipped=!fcFlipped; document.getElementById('mainFlashcard').classList.toggle('flipped',fcFlipped); }
+function nextCard() { fcIdx=(fcIdx+1)%CARDS.length; updateCard(); }
+function prevCard() { fcIdx=(fcIdx-1+CARDS.length)%CARDS.length; updateCard(); }
+
+// ─── QUIZ DATA ─────────────────────────────────────────────────────────────
+const QUIZ = [
+  { q:'Which method gives anti-Markovnikov addition of –OH to an alkene WITHOUT carbocation rearrangement?',
+    opts:['H₂SO₄ / H₂O','Hg(OAc)₂/H₂O then NaBH₄','BH₃/THF then H₂O₂/NaOH','HBr / ROOR'],
+    ans:2, exp:'BH₃/THF→H₂O₂/NaOH is hydroboration–oxidation. Anti-Markovnikov (B to less substituted C), syn addition, no free carbocation, so NO rearrangement. Option B gives Markovnikov with no rearrangement.' },
+  { q:'Lucas reagent gives immediate turbidity with which type of alcohol?',
+    opts:['Primary','Secondary','Tertiary','All three equally'],
+    ans:2, exp:'3° alcohols form stable carbocations (SN1) rapidly with ZnCl₂/HCl → immediate turbidity. 2° = 5–10 min. 1° = no turbidity at RT.' },
+  { q:'In the Victor–Meyer test, what colour does a secondary alcohol produce?',
+    opts:['Red','Blue','Colourless','Green'],
+    ans:1, exp:'Secondary alcohol → secondary nitro compound → pseudonitrol (N-nitroso) + NaOH → Blue (insoluble). Primary → red (nitrolic acid, soluble). Tertiary → colourless.' },
+  { q:'What is the migration aptitude order in the Pinacol–Pinacolone rearrangement?',
+    opts:['Me > Phenyl > p-Tolyl > p-Anisyl','p-Anisyl > p-Tolyl > Phenyl > Me','Phenyl > p-Anisyl > p-Tolyl > Me','Me > p-Anisyl > Phenyl > p-Tolyl'],
+    ans:1, exp:'p-Anisyl (methoxy-substituted aryl) > p-Tolyl > m-Tolyl > Phenyl > alkyl groups. Electron-donating substituents on aryl ring increase migration aptitude.' },
+  { q:'Phenol + Br₂/H₂O gives which product?',
+    opts:['o-Bromophenol','p-Bromophenol','2,4-Dibromophenol','2,4,6-Tribromophenol (white ppt)'],
+    ans:3, exp:'In water, phenol partially ionises to phenoxide (highly activated). All three ortho/para positions are substituted → 2,4,6-tribromophenol as white precipitate + 3HBr.' },
+  { q:'Kolbe reaction with KOH (instead of NaOH) gives which major product?',
+    opts:['Salicylic acid (ortho)','p-Hydroxybenzoic acid (para)','Benzoic acid','Phenol back'],
+    ans:1, exp:'KOH → para major (para-hydroxybenzoic acid). NaOH → ortho major (salicylic acid). K⁺ is bulkier than Na⁺, causing steric preference for the para position.' },
+  { q:'What is the rate-determining step in the Reimer–Tiemann reaction?',
+    opts:['Attack of carbene on phenol ring','Formation of dichlorocarbene :CCl₂','Hydrolysis of –CCl₂ group','Phenoxide ion formation'],
+    ans:1, exp:'Formation of dichlorocarbene (:CCl₂) from CHCl₃ + NaOH is the RDS. The carbene then acts as an electrophile attacking the activated ortho position of phenoxide.' },
+  { q:'Aspirin is prepared by reacting salicylic acid with:',
+    opts:['Acetic acid (CH₃COOH)','Acetyl chloride alone','Acetic anhydride + pyridine','HCl + acetic acid'],
+    ans:2, exp:'Salicylic acid + (CH₃CO)₂O (acetic anhydride) with pyridine catalyst → aspirin (2-acetoxybenzoic acid) + CH₃COOH. Pyridine acts as base to mop up the HCl.' },
+  { q:'In Williamson\'s ether synthesis, the alkyl halide must be:',
+    opts:['Tertiary to allow SN1','Secondary for best yield','Primary to avoid E2 elimination','Any — all work equally'],
+    ans:2, exp:'Only primary alkyl halides work. Secondary and tertiary give E2 elimination with the alkoxide base. The alkoxide itself can be any (1°, 2°, 3°).' },
+  { q:'t-BuOMe + anhydrous HI gives:',
+    opts:['t-BuI + MeOH (SN1)','t-BuOH + MeI (SN2 at Me)','Equal mixture of both','No reaction'],
+    ans:1, exp:'Anhydrous HI → SN2. I⁻ attacks the LESS hindered methyl group (backside attack). Products: t-BuOH + MeI. Aqueous HI → SN1 → t-Bu⁺ forms → t-BuI + MeOH.' },
+  { q:'Epoxide ring opening under acidic conditions: the nucleophile attacks the __ carbon.',
+    opts:['Less substituted','More substituted','Either equally','Depends on nucleophile size'],
+    ans:1, exp:'Acid conditions → H⁺ protonates epoxide O → carbocation character at more substituted C (more stable partial +) → Nu attacks there (SN1-like). Base conditions → SN2 at less substituted C.' },
+  { q:'Which oxidising agent selectively oxidises ONLY allylic/benzylic alcohols?',
+    opts:['K₂Cr₂O₇/H⁺','PCC','MnO₂','HIO₄'],
+    ans:2, exp:'MnO₂ is the selective oxidant for allylic and benzylic alcohols only. PCC oxidises all 1° and 2° alcohols. K₂Cr₂O₇/H⁺ is strong and unselective. HIO₄ cleaves diols.' },
+  { q:'NaBH₄ does NOT reduce which of the following?',
+    opts:['Acetaldehyde (CHO)','Acetone (C=O)','Acetic acid (COOH)','Acetyl chloride (COCl)'],
+    ans:2, exp:'NaBH₄ does not reduce COOH, anhydrides, or lactones. It reduces CHO, C=O, and COCl. LiAlH₄ reduces all, including COOH.' },
+  { q:'Hydroboration–oxidation of a terminal alkyne (e.g. propyne) gives:',
+    opts:['A ketone (Markovnikov)','An aldehyde (anti-Markovnikov)','A carboxylic acid','An ether'],
+    ans:1, exp:'BH₃ adds anti-Markovnikov to terminal alkyne → vinyl borane → H₂O₂/NaOH → vinyl alcohol (enol) → tautomerises → ALDEHYDE. Contrast: HgSO₄/H₂SO₄ (Kucherov) gives the Markovnikov ketone.' },
+  { q:'o-Nitrophenol can be separated from p-nitrophenol by steam distillation because:',
+    opts:['o- has lower MW','o- has intramolecular H-bonding → more volatile','p- decomposes with steam','o- is more acidic'],
+    ans:1, exp:'o-Nitrophenol forms intramolecular H-bonds between –OH and –NO₂, blocking intermolecular association → lower BP → steam volatile. p-Nitrophenol forms intermolecular H-bonds → less volatile.' },
+  { q:'Dakin reaction (H₂O₂/NaOH) requires which substrate?',
+    opts:['Any aldehyde','Any ketone','Only o- or p-hydroxy aldehydes','Only m-hydroxy aldehydes'],
+    ans:2, exp:'Only o- or p-hydroxy aldehydes react. The aryl group migrates (1,2-aryl shift) during the reaction; meta isomer cannot undergo this shift. o-HBA → catechol; p-HBA → hydroquinone.' },
+  { q:'By-product of the Cumene Hydroperoxide Process for phenol?',
+    opts:['Propane','Acetone','Ethanol','Carbon dioxide'],
+    ans:1, exp:'Benzene + propene → Cumene → (O₂) → Cumene hydroperoxide → (H⁺) → PHENOL + ACETONE. Both phenol and acetone are valuable industrially.' },
+  { q:'Which aryl ether bond is cleaved when Ph–O–Et reacts with HI?',
+    opts:['Ph–O bond → PhI + EtOH','Et–O bond → PhOH + EtI','Both bonds cleaved equally','No reaction'],
+    ans:1, exp:'Only the Alkyl–O (Et–O) bond is cleaved via SN2. The Ar–O bond cannot be broken by SN1 or SN2 (no aryl carbocation stability, no backside attack on sp² C). Products: PhOH + EtI.' },
+  { q:'PCC (Pyridinium chlorochromate) oxidises a primary alcohol to:',
+    opts:['Carboxylic acid','Ketone','Aldehyde (stops here)','Ester'],
+    ans:2, exp:'PCC is a mild oxidant — oxidises 1° alcohol to aldehyde and STOPS. It cannot oxidise further to carboxylic acid. 2° alcohol → ketone. 3° → no reaction. Contrast: K₂Cr₂O₇/H⁺ → acid.' },
+  { q:'Lucas test: a secondary alcohol gives turbidity in how long?',
+    opts:['Immediately','5–10 minutes','Only on heating','No turbidity at all'],
+    ans:1, exp:'2° alcohols form the alkyl chloride via SN1 at a moderate rate: turbidity appears in 5–10 minutes. 3° = immediate, 1° = no turbidity at RT.' },
+  { q:'HIO₄ (periodic acid) reacts with:',
+    opts:['Any alcohol to give a ketone','Vicinal diols to cleave C–C bond','Only primary alcohols','Only phenols'],
+    ans:1, exp:'HIO₄ cleaves 1,2-diol (vicinal diol) via a cyclic periodate ester intermediate → two carbonyl fragments. R–C(OH)–C(OH)–R\' → R–CHO + R\'–CHO.' },
+  { q:'Which method gives Markovnikov alcohol WITHOUT carbocation rearrangement?',
+    opts:['H₂SO₄/H₂O','Hg(OAc)₂/H₂O then NaBH₄','BH₃/THF then H₂O₂/NaOH','HBr/H₂O'],
+    ans:1, exp:'Oxymercuration–demercuration gives Markovnikov product via a cyclic mercurinium ion (no free carbocation) → no rearrangement. H₂SO₄/H₂O goes through a free carbocation → rearrangement possible.' },
+  { q:'Sulphonation of phenol at 100°C gives which product?',
+    opts:['o-Hydroxybenzene sulphonic acid (kinetic)','p-Hydroxybenzene sulphonic acid (thermodynamic)','m-Hydroxybenzene sulphonic acid','Phenol sulphate'],
+    ans:1, exp:'At 100°C → thermodynamic product → para isomer (p-hydroxybenzene sulphonic acid). At 25°C → kinetic product → ortho isomer. The –SO₃H group is large and prefers para at equilibrium.' },
+  { q:'Which reduction uses a 6-membered cyclic transition state with transfer of hydride?',
+    opts:['LiAlH₄ reduction','NaBH₄ reduction','MPV / Meerwein–Ponndorf–Verley','Bouveault–Blanc'],
+    ans:2, exp:'MPV uses Al(OiPr)₃; the hydride transfers via a 6-membered cyclic TS from isopropanol to the ketone. Reverse is Oppenauer oxidation. No free hydride ion is generated.' },
+  { q:'Grignard reagent + ethylene oxide gives:',
+    opts:['A secondary alcohol','A ketone','A primary alcohol with 2 more carbons than RMgX','A tertiary alcohol'],
+    ans:2, exp:'RMgX + epoxide → SN2 at less hindered C → R–CH₂CH₂OMgX → H₃O⁺ → R–CH₂CH₂OH. This is a primary alcohol with TWO additional carbons compared to the Grignard R group.' },
+  { q:'Dehydration of an alcohol at 170°C (high temperature) gives:',
+    opts:['Ether','Alkene','Alcohol stays unchanged','Aldehyde'],
+    ans:1, exp:'170°C → intramolecular dehydration → alkene. 140°C → intermolecular → ether. Note: only primary alcohols give ether (2°/3° → only alkene regardless of temperature).' },
+  { q:'The abnormal Reimer–Tiemann product from furan is:',
+    opts:['2-Furoic acid','Furfural (2-furaldehyde)','Furan-2-carbaldehyde dimethyl acetal','Succinaldehyde'],
+    ans:1, exp:'Furan + CHCl₃/NaOH → Furfural (furan-2-carbaldehyde) by the abnormal Reimer–Tiemann. 5-membered heterocycles react abnormally. Pyrrole gives ring-opened glutaraldehyde derivatives.' },
+  { q:'Which statement about alkyl vs aryl diazonium salts is correct?',
+    opts:['Both are equally stable','Alkyl is stable; aryl is unstable','Aryl is stable at 0–5°C; alkyl is unstable','Both decompose immediately at 0°C'],
+    ans:2, exp:'Aryl diazonium salts (ArN₂⁺) are resonance-stabilised by the ring → stable at 0–5°C. Alkyl diazonium (RN₂⁺) are highly unstable even at 0°C → immediate loss of N₂.' },
+  { q:'What is the product of phenol + NH₃ in presence of ZnCl₂ at high temperature?',
+    opts:['N-Phenylhydroxylamine','Aniline','Nitrobenzene','Benzonitrile'],
+    ans:1, exp:'PhOH + NH₃ →[ZnCl₂, Δ, pressure]→ C₆H₅NH₂ (Aniline) + H₂O. This is a nucleophilic substitution of –OH by –NH₂ under harsh conditions using ZnCl₂ as Lewis acid catalyst.' },
+  { q:'Which groups undergo IPSO substitution in phenol chemistry?',
+    opts:['–OH and –CH₃','–COOH and –SO₃H','–NO₂ and –Cl','–NH₂ and –CHO'],
+    ans:1, exp:'–COOH undergoes IPSO halogenation (displaced by Br₂ with loss of CO₂). –SO₃H undergoes IPSO protonation (protodesuphonation, reversed by steam). Both are good leaving groups as anions.' },
+  { q:'In base-catalysed ring opening of propylene oxide with EtO⁻, where is the ethoxide attached in the product?',
+    opts:['C1 (less substituted, CH₂)','C2 (more substituted, CHCH₃)','Both equally','No reaction'],
+    ans:0, exp:'Base (EtO⁻) is a strong nucleophile → SN2 → attacks less substituted C1 (the –CH₂– end) → inversion at C1. Product: EtO–CH₂–CH(OH)–CH₃.' },
+  { q:'Bouveault–Blanc reduction uses which reagent?',
+    opts:['LiAlH₄ in THF','NaBH₄ in ethanol','Na in dry ethanol (Na/C₂H₅OH)','B₂H₆ in THF'],
+    ans:2, exp:'Bouveault–Blanc: Na / C₂H₅OH (sodium metal in anhydrous ethanol). Dissolving metal reduction. Converts esters, aldehydes, ketones, acyl halides to alcohols.' },
+  { q:'The C–O–C angle in ethers is:',
+    opts:['Exactly 109.5° (tetrahedral)','Less than 109.5°','Slightly greater than 109.5°','180° (linear)'],
+    ans:2, exp:'The C–O–C angle in ethers is slightly greater than 109.5° due to steric repulsion between the two bulky alkyl groups. The two lone pairs on O provide less repulsion than bond pairs.' },
+  { q:'Which dihydric phenol is catechol?',
+    opts:['1,4-Benzenediol','1,3-Benzenediol','1,2-Benzenediol','2-Naphthol'],
+    ans:2, exp:'Catechol = 1,2-benzenediol (ortho). Resorcinol = 1,3-benzenediol (meta). Hydroquinone/Quinol = 1,4-benzenediol (para). Remember: Cat-ortho, Res-meta, Hydro-para.' },
+  { q:'Benzene + Cl₂ → PhCl → NaOH 350°C → ? → HCl → Phenol. This is:',
+    opts:['Cumene process','Dow process','Kolbe reaction','Reimer–Tiemann'],
+    ans:1, exp:'Dow process: Chlorobenzene + 2NaOH → [350°C, 300 atm] → Sodium phenoxide + NaCl → HCl → Phenol. Nucleophilic Aromatic Substitution (NAS). EWGs accelerate the rate.' },
+  { q:'Cinnamaldehyde (Ph–CH=CH–CHO) + LiAlH₄ gives:',
+    opts:['Ph–CH=CH–CH₂OH (crotyl alcohol type)','Ph–CH₂–CH₂–CH₂OH (C=C also reduced)','Ph–CH(OH)–CH=CH₂','Ph–COOH'],
+    ans:1, exp:'Cinnamaldehyde undergoes 1,4-addition (conjugate addition) with LiAlH₄ because of extended conjugation with the phenyl ring → Ph–CH₂–CH₂–CH₂OH (3-phenylpropan-1-ol). C=C is also reduced.' },
+  { q:'PhOH (phenol) is more acidic than water. This means phenol:',
+    opts:['Reacts with NaHCO₃ to give CO₂','Cannot react with NaOH','Reacts with NaOH but NOT NaHCO₃','Is a stronger acid than H₂CO₃'],
+    ans:2, exp:'PhOH is more acidic than H₂O (reacts with NaOH) but LESS acidic than H₂CO₃ (does not react with NaHCO₃ or Na₂CO₃). Order: RCOOH > H₂CO₃ > PhOH > H₂O > ROH.' },
+  { q:'Reimer–Tiemann with CCl₄ (not CHCl₃) gives which product from phenol?',
+    opts:['o-Hydroxybenzaldehyde','o-Hydroxybenzoic acid (salicylic acid)','p-Hydroxybenzaldehyde','Catechol'],
+    ans:1, exp:'CCl₄/NaOH → :CCl₂ attacks ring → different hydrolysis pathway → –COOH is formed → o-hydroxybenzoic acid (salicylic acid), not aldehyde. CHCl₃ → aldehyde.' },
+  { q:'Which statement is WRONG about hydroboration–oxidation?',
+    opts:['It is an anti-Markovnikov addition','No carbocation intermediate is formed','The product retains the syn configuration','A 5-membered cyclic transition state is involved'],
+    ans:3, exp:'The transition state is 4-membered (not 5-membered). BH₃ adds across the alkene via a concerted 4-membered cyclic TS. All other statements are correct.' },
+];
+
+// ─── QUIZ LOGIC ────────────────────────────────────────────────────────────
+let quizScore = 0, quizAnswered = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = QUIZ.map((q, i) => `
+    <div class="quiz-card" id="qcard-${i}">
+      <div class="quiz-number">Question ${i+1} of ${QUIZ.length} · <span style="color:var(--accent4)">${['Tests','Tests','Tests','Tests','Tests','Preparation','Preparation','Preparation','Preparation','Preparation','Epoxides','Chemical','Preparation','Preparation','Phenols','Phenols','Phenols','Phenols','Ethers','Tests','Chemical','Chemical','Phenols','Chemical','Preparation','Preparation','Phenols','Preparation','Phenols','Phenols','Epoxides','Preparation','Phenols','Phenols','Phenols','Ethers','Chemical','Phenols','Chemical','Chemical'][i]}</span></div>
+      <div class="quiz-question">${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((o,j)=>`<button class="quiz-option" onclick="checkAnswer(${i},${j})" id="qopt-${i}-${j}">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qfb-${i}"></div>
+    </div>`).join('');
+}
+
+function checkAnswer(qi, oi) {
+  const q = QUIZ[qi];
+  const card = document.getElementById('qcard-' + qi);
+  const opts = card.querySelectorAll('.quiz-option');
+  if (opts[0].disabled) return;
+  opts.forEach((o, j) => {
+    o.disabled = true;
+    if (j === q.ans) o.classList.add('correct');
+    else if (j === oi) o.classList.add('wrong');
+  });
+  const fb = document.getElementById('qfb-' + qi);
+  const correct = oi === q.ans;
+  if (correct) quizScore++;
+  quizAnswered++;
+  fb.className = 'quiz-feedback show ' + (correct ? 'correct-fb' : 'wrong-fb');
+  fb.innerHTML = (correct ? '✓ Correct! ' : '✗ Wrong. Correct: <strong>' + q.opts[q.ans] + '</strong>. ') + q.exp;
+  updateScore();
+}
+
+function updateScore() {
+  document.getElementById('scoreBadge').textContent = `Score: ${quizScore} / ${quizAnswered}`;
+  const pct = quizAnswered > 0 ? (quizAnswered / QUIZ.length) * 100 : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function resetQuiz() {
+  quizScore = 0; quizAnswered = 0;
+  buildQuiz(); updateScore();
+}
+
+// ─── INIT ──────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  buildQuiz();
+  updateCard();
+  buildBPBars();
+  initSD();
+});
+</script>
+</body>
+</html>
